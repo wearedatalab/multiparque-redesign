@@ -1,0 +1,1096 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Multiparque · Diversión sin límites en Bogotá</title>
+<meta name="description" content="Parque de diversiones en Bogotá: atracciones mecánicas, fiestas infantiles, eventos empresariales, salidas pedagógicas y paseo comercial." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+<link rel="icon" type="image/webp" href="assets/logo.webp" />
+<style>
+  :root{
+    --navy:#271a5e;
+    --navy-2:#1a0f46;
+    --lime:#c2e638;
+    --lime-soft:#d6f156;
+    --cyan:#22b9ea;
+    --yellow:#ffd23f;
+    --pink:#ff4f9a;
+    --orange:#ff7a3a;
+    --bg:#fbf7ff;
+    --ink:#13082f;
+    --muted:#6b628a;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'Inter',system-ui,sans-serif;
+    background:var(--bg);color:var(--ink);
+    overflow-x:hidden;line-height:1.55;
+  }
+  h1,h2,h3,h4,.display{font-family:'Fredoka',sans-serif;letter-spacing:-.02em;line-height:1.05}
+  a{color:inherit;text-decoration:none}
+  img{max-width:100%;display:block}
+  .container{max-width:1240px;margin:0 auto;padding:0 28px}
+
+  /* ===== TOP BAR ===== */
+  .topbar{
+    background:linear-gradient(90deg,var(--navy),#372278 55%,var(--navy));
+    color:#fff;font-size:13px;padding:8px 0;
+  }
+  .topbar .row{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;align-items:center}
+  .topbar a{opacity:.85;transition:.2s}
+  .topbar a:hover{opacity:1;color:var(--lime)}
+  .topbar i{margin-right:6px;color:var(--lime)}
+  .topbar .social a{margin-left:12px;font-size:14px}
+
+  /* ===== NAV ===== */
+  header.nav{
+    position:sticky;top:0;z-index:100;
+    background:rgba(255,255,255,.85);
+    backdrop-filter:blur(14px);
+    border-bottom:1px solid rgba(39,26,94,.08);
+    transition:.3s;
+  }
+  .nav-inner{display:flex;align-items:center;justify-content:space-between;height:86px}
+  .logo{display:flex;align-items:center;gap:10px}
+  .logo img{height:54px;width:auto}
+  nav ul{display:flex;gap:6px;list-style:none;align-items:center}
+  nav a.link{
+    display:inline-block;padding:10px 16px;border-radius:999px;
+    font-weight:600;font-size:14.5px;color:var(--navy);
+    transition:.25s;position:relative;
+  }
+  nav a.link:hover{background:var(--lime);color:var(--navy)}
+  .btn{
+    display:inline-flex;align-items:center;gap:8px;
+    padding:13px 24px;border-radius:999px;font-weight:700;font-size:14.5px;
+    cursor:pointer;border:0;transition:.25s;font-family:inherit;
+    text-transform:uppercase;letter-spacing:.03em;
+  }
+  .btn-primary{background:var(--lime);color:var(--navy);box-shadow:0 6px 0 #9cc025}
+  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 8px 0 #9cc025}
+  .btn-primary:active{transform:translateY(2px);box-shadow:0 2px 0 #9cc025}
+  .btn-ghost{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.4)}
+  .btn-ghost:hover{background:#fff;color:var(--navy);border-color:#fff}
+  .btn-yellow{background:var(--yellow);color:var(--navy);box-shadow:0 6px 0 #c9a517}
+  .btn-yellow:hover{transform:translateY(-2px)}
+  .btn-pink{background:var(--pink);color:#fff;box-shadow:0 6px 0 #c23473}
+  .btn-pink:hover{transform:translateY(-2px)}
+
+  .hamburger{display:none;background:none;border:0;font-size:26px;color:var(--navy);cursor:pointer}
+
+  /* ===== HERO ===== */
+  .hero{
+    position:relative;overflow:hidden;
+    background:
+      radial-gradient(900px 500px at 10% 120%, #5837c2 0%, transparent 60%),
+      radial-gradient(700px 400px at 100% 0%, #0a74c4 0%, transparent 55%),
+      linear-gradient(135deg,var(--navy) 0%, var(--navy-2) 100%);
+    color:#fff;padding:90px 0 140px;
+  }
+  .hero::before{
+    content:"";position:absolute;inset:0;
+    background-image:
+      radial-gradient(circle at 20% 30%, rgba(194,230,56,.15) 0, transparent 2px),
+      radial-gradient(circle at 80% 70%, rgba(34,185,234,.2) 0, transparent 2px),
+      radial-gradient(circle at 60% 20%, rgba(255,210,63,.2) 0, transparent 2px);
+    background-size:40px 40px,60px 60px,50px 50px;
+    opacity:.6;pointer-events:none;
+  }
+  .hero-grid{
+    display:grid;grid-template-columns:1.1fr .9fr;gap:60px;align-items:center;position:relative;z-index:2;
+  }
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:10px;
+    background:rgba(194,230,56,.15);color:var(--lime);
+    padding:8px 16px;border-radius:999px;font-weight:600;font-size:13px;
+    border:1px solid rgba(194,230,56,.3);margin-bottom:26px;
+  }
+  .eyebrow i{font-size:11px}
+  .hero h1{
+    font-size:clamp(44px,6.5vw,82px);font-weight:700;
+    margin-bottom:22px;
+  }
+  .hero h1 .grad{
+    background:linear-gradient(90deg,var(--lime),var(--yellow),var(--cyan));
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .hero p.lead{
+    font-size:clamp(16px,1.3vw,19px);color:#d7cdf0;max-width:540px;margin-bottom:34px;
+  }
+  .hero-ctas{display:flex;gap:14px;flex-wrap:wrap}
+  .hero-stats{
+    display:flex;gap:40px;margin-top:48px;flex-wrap:wrap;
+  }
+  .stat .num{
+    font-family:'Fredoka',sans-serif;font-size:42px;font-weight:700;
+    background:linear-gradient(180deg,var(--lime),var(--cyan));
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+    display:inline-flex;align-items:baseline;
+  }
+  .stat .num .pre,.stat .num .suf{opacity:.9}
+  .stat .lbl{font-size:13px;color:#bfb5dd;text-transform:uppercase;letter-spacing:.08em;margin-top:4px}
+
+  /* Hero visual - photo collage with floating bubbles */
+  .hero-visual{
+    position:relative;height:560px;
+  }
+  .photo{
+    position:absolute;border-radius:28px;overflow:hidden;
+    box-shadow:0 30px 60px -20px rgba(0,0,0,.5);
+    transition:.4s;
+  }
+  .photo img{width:100%;height:100%;object-fit:cover}
+  .p1{width:62%;height:70%;top:8%;left:6%;transform:rotate(-4deg);z-index:2;animation:float 7s ease-in-out infinite}
+  .p2{width:48%;height:48%;top:40%;right:4%;transform:rotate(5deg);z-index:3;animation:float 6s ease-in-out infinite;animation-delay:-2s}
+  .p3{width:36%;height:36%;top:-4%;right:14%;transform:rotate(-3deg);z-index:1;animation:float 8s ease-in-out infinite;animation-delay:-4s}
+  .bubble{
+    position:absolute;border-radius:50%;z-index:4;
+    box-shadow:0 20px 60px rgba(0,0,0,.25),inset -20px -20px 50px rgba(0,0,0,.15),inset 15px 15px 40px rgba(255,255,255,.3);
+    animation:float 6s ease-in-out infinite;
+  }
+  .bubble::after{
+    content:"";position:absolute;top:15%;left:18%;width:28%;height:28%;
+    background:radial-gradient(circle,rgba(255,255,255,.8),transparent 70%);
+    border-radius:50%;filter:blur(4px);
+  }
+  .b1{width:110px;height:110px;background:radial-gradient(circle at 30% 30%,#e4ff73,var(--lime));top:-2%;left:0;animation-delay:0s}
+  .b2{width:86px;height:86px;background:radial-gradient(circle at 30% 30%,#72dcff,var(--cyan));bottom:4%;right:30%;animation-delay:-2s}
+  .b3{width:70px;height:70px;background:radial-gradient(circle at 30% 30%,#ffe89c,var(--yellow));top:32%;left:-3%;animation-delay:-3s}
+  .b4{width:60px;height:60px;background:radial-gradient(circle at 30% 30%,#ff9dc7,var(--pink));bottom:-2%;left:30%;animation-delay:-1s}
+
+  @keyframes float{
+    0%,100%{transform:translateY(0) rotate(0)}
+    50%{transform:translateY(-22px) rotate(8deg)}
+  }
+
+  /* marquee confetti wave */
+  .wave{
+    position:absolute;bottom:-2px;left:0;width:100%;line-height:0;
+  }
+
+  /* ===== TICKER ===== */
+  .ticker{
+    background:var(--lime);color:var(--navy);
+    padding:18px 0;overflow:hidden;
+    border-top:4px solid var(--navy);border-bottom:4px solid var(--navy);
+  }
+  .ticker-track{
+    display:flex;gap:60px;white-space:nowrap;
+    animation:scroll 30s linear infinite;
+    font-family:'Fredoka',sans-serif;font-weight:600;font-size:22px;
+  }
+  .ticker-track span{display:inline-flex;align-items:center;gap:20px}
+  .ticker-track i{color:var(--pink)}
+  @keyframes scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+  /* ===== SECTION BASE ===== */
+  section{padding:110px 0}
+  .section-head{text-align:center;max-width:700px;margin:0 auto 64px}
+  .section-head .eyebrow{
+    background:rgba(39,26,94,.08);color:var(--navy);border-color:rgba(39,26,94,.12);
+  }
+  .section-head .eyebrow i{color:var(--pink)}
+  .section-head h2{font-size:clamp(36px,4vw,56px);margin-bottom:18px}
+  .section-head p{color:var(--muted);font-size:17px}
+
+  /* ===== SERVICES ===== */
+  .services{background:#fff}
+  .service-grid{
+    display:grid;grid-template-columns:repeat(4,1fr);gap:24px;
+  }
+  .service{
+    position:relative;padding:36px 28px 32px;border-radius:28px;
+    background:#fff;border:2px solid #eee4f7;overflow:hidden;
+    transition:.35s cubic-bezier(.2,.8,.2,1);cursor:pointer;
+  }
+  .service::before{
+    content:"";position:absolute;inset:auto -40% -60% auto;
+    width:240px;height:240px;border-radius:50%;opacity:.15;
+    transition:.4s;
+  }
+  .service:hover{transform:translateY(-8px);border-color:transparent;box-shadow:0 30px 60px -20px rgba(39,26,94,.25)}
+  .service:hover::before{transform:scale(1.4);opacity:.25}
+  .service .icn{
+    width:68px;height:68px;border-radius:20px;
+    display:flex;align-items:center;justify-content:center;
+    font-size:28px;color:#fff;margin-bottom:22px;
+    box-shadow:0 10px 20px -8px rgba(39,26,94,.35);
+  }
+  .service h3{font-size:22px;margin-bottom:10px;color:var(--navy)}
+  .service p{color:var(--muted);font-size:14.5px;margin-bottom:20px;min-height:62px}
+  .service .more{
+    font-weight:700;font-size:13px;color:var(--navy);
+    display:inline-flex;align-items:center;gap:6px;
+    text-transform:uppercase;letter-spacing:.05em;
+  }
+  .service .more i{transition:.3s}
+  .service:hover .more i{transform:translateX(4px)}
+
+  .s-pink .icn{background:linear-gradient(135deg,var(--pink),#ff7a3a)}
+  .s-pink::before{background:var(--pink)}
+  .s-cyan .icn{background:linear-gradient(135deg,var(--cyan),#0a74c4)}
+  .s-cyan::before{background:var(--cyan)}
+  .s-lime .icn{background:linear-gradient(135deg,var(--lime),#82ab1d);color:var(--navy)}
+  .s-lime::before{background:var(--lime)}
+  .s-yellow .icn{background:linear-gradient(135deg,var(--yellow),#ff9a2e);color:var(--navy)}
+  .s-yellow::before{background:var(--yellow)}
+
+  /* ===== ATTRACTIONS (bento) ===== */
+  .attractions{
+    background:linear-gradient(180deg,var(--bg),#efe6fb);
+    position:relative;overflow:hidden;
+  }
+  .bento{
+    display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:200px;gap:18px;
+  }
+  .card{
+    position:relative;border-radius:28px;overflow:hidden;
+    color:#fff;padding:26px;display:flex;flex-direction:column;justify-content:flex-end;
+    transition:.35s;cursor:pointer;
+  }
+  .card::after{
+    content:"";position:absolute;inset:0;z-index:1;
+    background:linear-gradient(180deg,transparent 30%,rgba(20,10,52,.9));
+  }
+  .card .bg{position:absolute;inset:0;z-index:0}
+  .card .bg img{width:100%;height:100%;object-fit:cover;transition:.5s}
+  .card:hover .bg img{transform:scale(1.08)}
+  .card > *:not(.bg){position:relative;z-index:2}
+  .card h3{font-size:22px;margin-bottom:4px}
+  .card p{font-size:13px;opacity:.85}
+  .card:hover{transform:translateY(-4px)}
+  .card .tag{
+    position:absolute;top:20px;left:20px;z-index:3;
+    background:rgba(255,255,255,.9);color:var(--navy);
+    padding:6px 12px;border-radius:999px;font-size:11px;font-weight:700;
+    text-transform:uppercase;letter-spacing:.05em;
+  }
+  .c1{grid-column:span 2;grid-row:span 2;background:#271a5e}
+  .c2,.c3,.c4,.c5,.c6{background:#271a5e}
+  .c4{grid-column:span 2}
+
+  /* ===== PLANS ===== */
+  .plans{background:#fff}
+  .plan-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+  .plan{
+    position:relative;border-radius:32px;padding:40px 32px;
+    background:#fff;border:2px solid #efe6fb;transition:.3s;
+    display:flex;flex-direction:column;
+  }
+  .plan.featured{
+    background:linear-gradient(180deg,var(--navy),#3a2580);color:#fff;border-color:transparent;
+    transform:scale(1.04);box-shadow:0 30px 60px -20px rgba(39,26,94,.5);
+  }
+  .plan.featured .plan-name{color:var(--lime)}
+  .plan.featured .price .num{color:#fff}
+  .plan.featured ul li{color:#e3d9ff}
+  .plan.featured ul li i{color:var(--lime)}
+  .plan-badge{
+    position:absolute;top:-14px;left:50%;transform:translateX(-50%);
+    background:var(--pink);color:#fff;padding:7px 18px;border-radius:999px;
+    font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;
+  }
+  .plan-name{font-family:'Fredoka',sans-serif;font-size:14px;font-weight:600;text-transform:uppercase;letter-spacing:.1em;color:var(--pink);margin-bottom:12px}
+  .plan .price{margin-bottom:8px;display:flex;align-items:baseline;gap:6px}
+  .plan .price .cur{font-size:16px;opacity:.7}
+  .plan .price .num{font-family:'Fredoka',sans-serif;font-size:54px;font-weight:700;color:var(--navy);line-height:1}
+  .plan .price .per{font-size:13px;opacity:.6}
+  .plan .desc{font-size:14px;color:var(--muted);margin-bottom:24px}
+  .plan.featured .desc{color:#bfb0e8}
+  .plan ul{list-style:none;margin-bottom:28px;flex-grow:1}
+  .plan ul li{padding:9px 0;font-size:14.5px;display:flex;gap:10px;color:#4c4370;border-bottom:1px dashed rgba(39,26,94,.08)}
+  .plan.featured ul li{border-color:rgba(255,255,255,.1)}
+  .plan ul li i{color:var(--lime);background:rgba(194,230,56,.2);width:22px;height:22px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:10px;flex-shrink:0;margin-top:2px}
+
+  /* ===== EVENTS ===== */
+  .events{
+    background:linear-gradient(135deg,var(--navy),#3a2580);color:#fff;
+    position:relative;overflow:hidden;
+  }
+  .events::before{
+    content:"";position:absolute;top:-100px;right:-100px;
+    width:400px;height:400px;border-radius:50%;
+    background:radial-gradient(circle,rgba(194,230,56,.2),transparent 70%);
+  }
+  .events .section-head h2,.events .section-head p{color:#fff}
+  .events .section-head p{opacity:.8}
+  .events .section-head .eyebrow{background:rgba(194,230,56,.15);color:var(--lime);border-color:rgba(194,230,56,.3)}
+
+  .event-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;position:relative;z-index:2}
+  .event{
+    background:rgba(255,255,255,.06);backdrop-filter:blur(8px);
+    border:1px solid rgba(255,255,255,.12);border-radius:28px;
+    overflow:hidden;transition:.3s;
+  }
+  .event:hover{transform:translateY(-6px);border-color:var(--lime)}
+  .event .img{height:200px;overflow:hidden;position:relative}
+  .event .img img{width:100%;height:100%;object-fit:cover;transition:.5s}
+  .event:hover .img img{transform:scale(1.08)}
+  .event .body{padding:28px 28px 34px}
+  .event .ico{
+    width:56px;height:56px;border-radius:16px;display:flex;
+    align-items:center;justify-content:center;font-size:22px;
+    margin-top:-50px;margin-bottom:18px;position:relative;z-index:2;
+    border:4px solid var(--navy);
+  }
+  .event.e1 .ico{background:linear-gradient(135deg,var(--pink),var(--orange));color:#fff}
+  .event.e2 .ico{background:linear-gradient(135deg,var(--cyan),#0a74c4);color:#fff}
+  .event.e3 .ico{background:linear-gradient(135deg,var(--lime),#82ab1d);color:var(--navy)}
+  .event h3{font-size:24px;margin-bottom:10px}
+  .event p{opacity:.75;font-size:14.5px;margin-bottom:22px}
+  .event a{color:var(--lime);font-weight:700;font-size:13px;text-transform:uppercase;letter-spacing:.05em;display:inline-flex;align-items:center;gap:6px;transition:.2s}
+  .event a:hover{gap:12px}
+
+  /* ===== GALLERY ===== */
+  .gallery{background:var(--bg)}
+  .gal-grid{
+    display:grid;grid-template-columns:repeat(6,1fr);grid-auto-rows:140px;gap:14px;
+  }
+  .gal{
+    border-radius:22px;overflow:hidden;position:relative;
+    transition:.3s;cursor:pointer;background:#271a5e;
+  }
+  .gal img{width:100%;height:100%;object-fit:cover;transition:.4s}
+  .gal::after{
+    content:"\f16d";font-family:"Font Awesome 6 Brands";
+    position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+    color:#fff;font-size:36px;opacity:0;background:rgba(39,26,94,.6);transition:.3s;
+  }
+  .gal:hover{transform:scale(1.03)}
+  .gal:hover img{transform:scale(1.08)}
+  .gal:hover::after{opacity:1}
+  .gal.span2{grid-column:span 2;grid-row:span 2}
+
+  /* ===== CTA BAND ===== */
+  .cta-band{
+    background:var(--lime);padding:70px 0;color:var(--navy);
+    position:relative;overflow:hidden;
+  }
+  .cta-band::before,.cta-band::after{
+    content:"";position:absolute;width:300px;height:300px;border-radius:50%;
+    background:rgba(39,26,94,.1);
+  }
+  .cta-band::before{top:-150px;left:-100px}
+  .cta-band::after{bottom:-150px;right:-100px}
+  .cta-band .container{display:flex;align-items:center;justify-content:space-between;gap:30px;flex-wrap:wrap;position:relative;z-index:2}
+  .cta-band h2{font-size:clamp(30px,3.5vw,48px);max-width:620px}
+  .cta-band .actions{display:flex;gap:12px;flex-wrap:wrap}
+
+  /* ===== LOCATION ===== */
+  .location{background:#fff}
+  .loc-grid{display:grid;grid-template-columns:1fr 1fr;gap:54px;align-items:center}
+  .loc-card{
+    background:linear-gradient(180deg,var(--navy),var(--navy-2));
+    color:#fff;border-radius:32px;padding:48px;
+  }
+  .loc-card h2{font-size:42px;margin-bottom:20px}
+  .loc-card p{color:#bfb0e8;margin-bottom:28px}
+  .info-row{
+    display:flex;gap:16px;padding:18px 0;border-bottom:1px solid rgba(255,255,255,.1);
+  }
+  .info-row:last-child{border:0}
+  .info-row .ic{
+    width:44px;height:44px;border-radius:12px;background:rgba(194,230,56,.15);
+    color:var(--lime);display:flex;align-items:center;justify-content:center;
+    flex-shrink:0;font-size:16px;
+  }
+  .info-row h4{font-size:14px;font-weight:600;margin-bottom:4px;color:#fff}
+  .info-row p{color:#bfb0e8;font-size:14px;margin:0}
+  .map{
+    border-radius:32px;overflow:hidden;aspect-ratio:1/1;position:relative;
+    background:linear-gradient(135deg,#c4e538,#22b9ea);
+    display:flex;align-items:center;justify-content:center;
+    box-shadow:0 30px 60px -20px rgba(39,26,94,.3);
+  }
+  .map img{width:100%;height:100%;object-fit:cover}
+
+  /* ===== FOOTER ===== */
+  footer{
+    background:var(--navy-2);color:#bfb0e8;padding:80px 0 30px;position:relative;overflow:hidden;
+  }
+  .foot-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:48px;margin-bottom:50px}
+  .foot-grid h5{color:#fff;font-family:'Fredoka',sans-serif;font-size:16px;margin-bottom:20px;font-weight:600}
+  .foot-grid ul{list-style:none}
+  .foot-grid ul li{padding:6px 0}
+  .foot-grid ul li a{font-size:14px;transition:.2s}
+  .foot-grid ul li a:hover{color:var(--lime)}
+  .foot-grid p{font-size:14px;line-height:1.7;margin-bottom:18px}
+  .foot-logo .logo-wrap{display:inline-flex;padding:14px 18px;border-radius:18px;background:#fff;margin-bottom:18px}
+  .foot-logo img{height:48px}
+  .social-row{display:flex;gap:10px;margin-top:14px}
+  .social-row a{
+    width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.08);
+    display:flex;align-items:center;justify-content:center;transition:.25s;color:#fff;
+  }
+  .social-row a:hover{background:var(--lime);color:var(--navy);transform:translateY(-3px)}
+  .foot-bottom{border-top:1px solid rgba(255,255,255,.08);padding-top:26px;text-align:center;font-size:13px}
+
+  /* Floating WhatsApp */
+  .wa{
+    position:fixed;bottom:26px;right:26px;z-index:200;
+    width:62px;height:62px;border-radius:50%;
+    background:#25d366;color:#fff;display:flex;align-items:center;justify-content:center;
+    font-size:30px;box-shadow:0 12px 30px rgba(37,211,102,.5);
+    transition:.25s;animation:pulse 2s infinite;
+  }
+  .wa:hover{transform:scale(1.1) rotate(-5deg)}
+  @keyframes pulse{
+    0%,100%{box-shadow:0 12px 30px rgba(37,211,102,.5),0 0 0 0 rgba(37,211,102,.5)}
+    50%{box-shadow:0 12px 30px rgba(37,211,102,.5),0 0 0 18px rgba(37,211,102,0)}
+  }
+
+  /* Scroll reveal */
+  .reveal{opacity:0;transform:translateY(30px);transition:.8s cubic-bezier(.2,.8,.2,1)}
+  .reveal.in{opacity:1;transform:none}
+
+  /* ===== COUNTERS STRIP ===== */
+  .counters{
+    padding:90px 0;background:
+      radial-gradient(800px 400px at 85% 50%, rgba(34,185,234,.15), transparent 60%),
+      radial-gradient(700px 400px at 10% 50%, rgba(255,210,63,.15), transparent 60%),
+      linear-gradient(135deg,#fff,#f3ecfb);
+    position:relative;overflow:hidden;
+  }
+  .counters::before{
+    content:"";position:absolute;top:-80px;left:50%;transform:translateX(-50%);
+    width:140%;height:140px;background:var(--lime);
+    clip-path:polygon(0 100%, 25% 0, 50% 100%, 75% 0, 100% 100%);
+    opacity:.08;
+  }
+  .counter-grid{
+    display:grid;grid-template-columns:repeat(4,1fr);gap:26px;position:relative;z-index:2;
+  }
+  .cbox{
+    background:#fff;border-radius:28px;padding:36px 28px;text-align:center;
+    border:2px solid #efe6fb;position:relative;overflow:hidden;
+    transition:.35s cubic-bezier(.2,.8,.2,1);
+  }
+  .cbox::before{
+    content:"";position:absolute;inset:auto -30% -50% auto;
+    width:180px;height:180px;border-radius:50%;opacity:.1;transition:.5s;
+  }
+  .cbox:hover{transform:translateY(-6px);border-color:transparent;box-shadow:0 30px 50px -15px rgba(39,26,94,.2)}
+  .cbox:hover::before{transform:scale(1.6)}
+  .cbox .ic{
+    width:64px;height:64px;border-radius:18px;margin:0 auto 18px;
+    display:flex;align-items:center;justify-content:center;font-size:24px;color:#fff;
+    box-shadow:0 10px 20px -6px rgba(39,26,94,.3);
+  }
+  .cbox .big{
+    font-family:'Fredoka',sans-serif;font-size:54px;font-weight:700;
+    line-height:1;color:var(--navy);margin-bottom:8px;white-space:nowrap;
+  }
+  .cbox .big .suf{font-size:.55em;margin-left:4px;opacity:.7}
+  .cbox .lbl{font-size:14px;color:var(--muted);font-weight:500}
+  .cb-pink .ic{background:linear-gradient(135deg,var(--pink),var(--orange))}
+  .cb-pink::before{background:var(--pink)}
+  .cb-cyan .ic{background:linear-gradient(135deg,var(--cyan),#0a74c4)}
+  .cb-cyan::before{background:var(--cyan)}
+  .cb-lime .ic{background:linear-gradient(135deg,var(--lime),#82ab1d);color:var(--navy)}
+  .cb-lime::before{background:var(--lime)}
+  .cb-yellow .ic{background:linear-gradient(135deg,var(--yellow),var(--orange));color:var(--navy)}
+  .cb-yellow::before{background:var(--yellow)}
+
+  /* ===== Animated background bubbles ===== */
+  .bg-float{
+    position:absolute;border-radius:50%;pointer-events:none;z-index:0;
+    filter:blur(2px);opacity:.35;
+    animation:drift 12s ease-in-out infinite;
+  }
+  @keyframes drift{
+    0%,100%{transform:translate(0,0) scale(1)}
+    33%{transform:translate(30px,-40px) scale(1.1)}
+    66%{transform:translate(-20px,30px) scale(.95)}
+  }
+
+  /* Gradient text animation */
+  @keyframes hueShift{
+    0%,100%{filter:hue-rotate(0)}
+    50%{filter:hue-rotate(25deg)}
+  }
+  .hero h1 .grad{animation:hueShift 6s ease-in-out infinite;background-size:200% 100%}
+
+  /* Section heading entrance */
+  .section-head h2{display:inline-block}
+  .section-head.reveal h2{transition:.9s .1s cubic-bezier(.2,.8,.2,1)}
+
+  /* Tilt cards */
+  .tilt{transition:transform .2s ease-out;transform-style:preserve-3d;will-change:transform}
+
+  /* Logo spin on hover */
+  .logo img{transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+  .logo:hover img{transform:rotate(18deg) scale(1.08)}
+
+  /* Pulse for CTA */
+  @keyframes shine{
+    0%{background-position:-200% 0}
+    100%{background-position:200% 0}
+  }
+  .btn-primary::after{
+    content:"";position:absolute;inset:0;border-radius:inherit;
+    background:linear-gradient(90deg,transparent,rgba(255,255,255,.5),transparent);
+    background-size:200% 100%;animation:shine 3s infinite;mix-blend-mode:overlay;pointer-events:none;
+  }
+  .btn-primary{position:relative;overflow:hidden}
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width:980px){
+    .hero{padding:60px 0 80px}
+    .hero-grid{grid-template-columns:1fr;gap:40px}
+    .hero-visual{height:380px}
+    .service-grid{grid-template-columns:repeat(2,1fr)}
+    .bento{grid-template-columns:repeat(2,1fr);grid-auto-rows:180px}
+    .c1,.c4{grid-column:span 2}
+    .plan-grid{grid-template-columns:1fr;max-width:420px;margin:0 auto}
+    .plan.featured{transform:none}
+    .event-grid{grid-template-columns:1fr}
+    .gal-grid{grid-template-columns:repeat(3,1fr)}
+    .loc-grid{grid-template-columns:1fr}
+    .foot-grid{grid-template-columns:1fr 1fr;gap:32px}
+    nav ul{display:none;position:absolute;top:86px;right:20px;background:#fff;flex-direction:column;padding:14px;border-radius:18px;box-shadow:0 20px 40px rgba(0,0,0,.1);align-items:stretch;min-width:220px}
+    nav ul.open{display:flex}
+    nav ul .btn{margin-top:8px;justify-content:center}
+    .hamburger{display:inline-block}
+    section{padding:70px 0}
+    .topbar .row{justify-content:center;text-align:center}
+  }
+  @media (max-width:560px){
+    .service-grid{grid-template-columns:1fr}
+    .bento{grid-template-columns:1fr;grid-auto-rows:auto}
+    .bento .card{min-height:180px}
+    .c1,.c4{grid-column:auto}
+    .gal-grid{grid-template-columns:repeat(2,1fr)}
+    .foot-grid{grid-template-columns:1fr}
+    .hero-stats{gap:24px}
+    .stat .num{font-size:30px}
+  }
+</style>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div class="topbar">
+  <div class="container row">
+    <div>
+      <span><i class="fas fa-phone"></i>(601) 747 0348</span>
+      &nbsp;&nbsp;
+      <span><i class="fas fa-envelope"></i>info@multiparque.com</span>
+      &nbsp;&nbsp;
+      <span><i class="fas fa-clock"></i>Lun–Vie 8am–6pm · Sáb–Dom 9am–6pm</span>
+    </div>
+    <div class="social">
+      <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+      <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+      <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+      <a href="#" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
+    </div>
+  </div>
+</div>
+
+<!-- NAV -->
+<header class="nav">
+  <div class="container nav-inner">
+    <a href="#" class="logo">
+      <img src="assets/logo.webp" alt="Multiparque" />
+    </a>
+    <nav>
+      <ul id="menu">
+        <li><a class="link" href="#servicios">Planea tu visita</a></li>
+        <li><a class="link" href="#atracciones">Atracciones</a></li>
+        <li><a class="link" href="#planes">Planes</a></li>
+        <li><a class="link" href="#eventos">Eventos</a></li>
+        <li><a class="link" href="#contacto">Contacto</a></li>
+        <li><a class="link" href="home-bold.html" style="color:var(--pink);font-weight:800"><i class="fas fa-bolt"></i> NEON</a></li>
+        <li><a class="btn btn-primary" href="tienda.html">Tienda <i class="fas fa-ticket"></i></a></li>
+      </ul>
+    </nav>
+    <button class="hamburger" onclick="document.getElementById('menu').classList.toggle('open')" aria-label="Menú">
+      <i class="fas fa-bars"></i>
+    </button>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="container hero-grid">
+    <div>
+      <span class="eyebrow"><i class="fas fa-circle"></i> Parque de diversiones · Bogotá</span>
+      <h1>Diversión sin límites<br>para toda la <span class="grad">familia</span></h1>
+      <p class="lead">Atracciones mecánicas, naturaleza, fiestas temáticas y gastronomía en un solo lugar. Prepárate para vivir el día más divertido en el corazón de Bogotá.</p>
+      <div class="hero-ctas">
+        <a href="#planes" class="btn btn-primary"><i class="fas fa-ticket"></i> Comprar boletos</a>
+        <a href="#atracciones" class="btn btn-ghost"><i class="fas fa-play"></i> Ver atracciones</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat"><div class="num"><span class="pre">+</span><span class="count" data-to="25">0</span></div><div class="lbl">Atracciones</div></div>
+        <div class="stat"><div class="num"><span class="pre">+</span><span class="count" data-to="40">0</span></div><div class="lbl">Años de historia</div></div>
+        <div class="stat"><div class="num"><span class="count" data-to="4.8" data-decimals="1">0</span><span class="suf">★</span></div><div class="lbl">Calificación visitantes</div></div>
+      </div>
+    </div>
+    <div class="hero-visual" aria-hidden="true">
+      <div class="photo p1"><img src="assets/ig3.webp" alt=""/></div>
+      <div class="photo p2"><img src="assets/ig10.webp" alt=""/></div>
+      <div class="photo p3"><img src="assets/ig15.webp" alt=""/></div>
+      <div class="bubble b1"></div>
+      <div class="bubble b2"></div>
+      <div class="bubble b3"></div>
+      <div class="bubble b4"></div>
+    </div>
+  </div>
+  <svg class="wave" viewBox="0 0 1440 80" preserveAspectRatio="none">
+    <path fill="#c2e638" d="M0,48 C240,90 480,10 720,40 C960,70 1200,30 1440,55 L1440,80 L0,80 Z"/>
+  </svg>
+</section>
+
+<!-- TICKER -->
+<div class="ticker" aria-hidden="true">
+  <div class="ticker-track">
+    <span><i class="fas fa-star"></i> ATRACCIONES MECÁNICAS</span>
+    <span><i class="fas fa-birthday-cake"></i> FIESTAS INFANTILES</span>
+    <span><i class="fas fa-building"></i> EVENTOS EMPRESARIALES</span>
+    <span><i class="fas fa-graduation-cap"></i> SALIDAS PEDAGÓGICAS</span>
+    <span><i class="fas fa-utensils"></i> PASEO GASTRONÓMICO</span>
+    <span><i class="fas fa-tree"></i> NATURALEZA</span>
+    <span><i class="fas fa-star"></i> ATRACCIONES MECÁNICAS</span>
+    <span><i class="fas fa-birthday-cake"></i> FIESTAS INFANTILES</span>
+    <span><i class="fas fa-building"></i> EVENTOS EMPRESARIALES</span>
+    <span><i class="fas fa-graduation-cap"></i> SALIDAS PEDAGÓGICAS</span>
+    <span><i class="fas fa-utensils"></i> PASEO GASTRONÓMICO</span>
+    <span><i class="fas fa-tree"></i> NATURALEZA</span>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section id="servicios" class="services">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow"><i class="fas fa-sparkles"></i> Qué ofrecemos</span>
+      <h2>Todo lo que necesitas<br>para un día inolvidable</h2>
+      <p>Desde la primera montaña rusa hasta la tarta de cumpleaños — en Multiparque todo está pensado para crear recuerdos.</p>
+    </div>
+    <div class="service-grid">
+      <div class="service s-pink reveal">
+        <div class="icn"><i class="fas fa-birthday-cake"></i></div>
+        <h3>Arma tu fiesta</h3>
+        <p>Fiestas en espacios temáticos que harán de tu celebración una experiencia única.</p>
+        <a class="more" href="#">Descubrir <i class="fas fa-arrow-right"></i></a>
+      </div>
+      <div class="service s-cyan reveal">
+        <div class="icn"><i class="fas fa-briefcase"></i></div>
+        <h3>Planea tu evento</h3>
+        <p>Espacios a la medida para celebraciones corporativas de gran impacto.</p>
+        <a class="more" href="#">Ver espacios <i class="fas fa-arrow-right"></i></a>
+      </div>
+      <div class="service s-lime reveal">
+        <div class="icn"><i class="fas fa-graduation-cap"></i></div>
+        <h3>Salidas pedagógicas</h3>
+        <p>Aprendizaje y diversión en un ambiente libre, seguro y natural.</p>
+        <a class="more" href="#">Conocer más <i class="fas fa-arrow-right"></i></a>
+      </div>
+      <div class="service s-yellow reveal">
+        <div class="icn"><i class="fas fa-store"></i></div>
+        <h3>Paseo Comercial</h3>
+        <p>Disfruta de una variada oferta comercial y gastronómica en un solo lugar.</p>
+        <a class="more" href="#">Explorar <i class="fas fa-arrow-right"></i></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COUNTERS -->
+<section class="counters">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow"><i class="fas fa-chart-line"></i> En cifras</span>
+      <h2>El parque más querido<br>de Bogotá, en números</h2>
+    </div>
+    <div class="counter-grid">
+      <div class="cbox cb-pink reveal">
+        <div class="ic"><i class="fas fa-users"></i></div>
+        <div class="big">+<span class="count" data-to="500">0</span><span class="suf">K</span></div>
+        <div class="lbl">Visitantes al año</div>
+      </div>
+      <div class="cbox cb-cyan reveal">
+        <div class="ic"><i class="fas fa-ticket"></i></div>
+        <div class="big"><span class="pre">+</span><span class="count" data-to="25">0</span></div>
+        <div class="lbl">Atracciones y juegos</div>
+      </div>
+      <div class="cbox cb-lime reveal">
+        <div class="ic"><i class="fas fa-tree"></i></div>
+        <div class="big"><span class="count" data-to="30000">0</span><span class="suf">m²</span></div>
+        <div class="lbl">Naturaleza y zonas verdes</div>
+      </div>
+      <div class="cbox cb-yellow reveal">
+        <div class="ic"><i class="fas fa-cake-candles"></i></div>
+        <div class="big"><span class="pre">+</span><span class="count" data-to="1200">0</span></div>
+        <div class="lbl">Fiestas celebradas al año</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ATTRACTIONS -->
+<section id="atracciones" class="attractions">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow"><i class="fas fa-bolt"></i> Atracciones estrella</span>
+      <h2>Adrenalina, risas<br>y momentos épicos</h2>
+      <p>Más de 25 atracciones para todas las edades — desde la zona infantil hasta los máximos retos de vértigo.</p>
+    </div>
+    <div class="bento">
+      <div class="card c1 reveal">
+        <div class="bg"><img src="assets/ig4.webp" alt=""/></div>
+        <span class="tag">Más popular</span>
+        <h3>Atracciones Mecánicas</h3>
+        <p>La adrenalina que estabas buscando</p>
+      </div>
+      <div class="card c2 reveal">
+        <div class="bg"><img src="assets/ig11.webp" alt=""/></div>
+        <h3>Zona Infantil</h3>
+        <p>Para los más pequeños</p>
+      </div>
+      <div class="card c3 reveal">
+        <div class="bg"><img src="assets/ig13.webp" alt=""/></div>
+        <h3>Naturaleza</h3>
+        <p>Espacios verdes</p>
+      </div>
+      <div class="card c4 reveal">
+        <div class="bg"><img src="assets/Imagen-Blog-1.png" alt=""/></div>
+        <span class="tag">Novedad 2026</span>
+        <h3>Experiencias Temáticas</h3>
+        <p>Nuevas aventuras cada temporada</p>
+      </div>
+      <div class="card c5 reveal">
+        <div class="bg"><img src="assets/ig17.webp" alt=""/></div>
+        <h3>Diversión Total</h3>
+        <p>Cada visita es única</p>
+      </div>
+      <div class="card c6 reveal">
+        <div class="bg"><img src="assets/navidad_multiparque.png" alt=""/></div>
+        <h3>Temporadas Mágicas</h3>
+        <p>Navidad y más</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PLANS -->
+<section id="planes" class="plans">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow"><i class="fas fa-ticket"></i> Planes y boletos</span>
+      <h2>Elige tu plan<br>y empieza la aventura</h2>
+      <p>Precios claros, acceso ilimitado a nuestras atracciones seleccionadas y descuentos por grupos.</p>
+    </div>
+    <div class="plan-grid">
+      <div class="plan reveal">
+        <div class="plan-name">Plan Básico</div>
+        <div class="price"><span class="cur">$</span><span class="num">35.000</span><span class="per">/ persona</span></div>
+        <p class="desc">Ideal para una visita rápida y divertida.</p>
+        <ul>
+          <li><i class="fas fa-check"></i> Acceso al parque</li>
+          <li><i class="fas fa-check"></i> 5 atracciones a elección</li>
+          <li><i class="fas fa-check"></i> Zona de juegos infantiles</li>
+          <li><i class="fas fa-check"></i> Áreas verdes</li>
+        </ul>
+        <a class="btn btn-yellow" href="#"><i class="fas fa-ticket"></i> Comprar</a>
+      </div>
+
+      <div class="plan featured reveal">
+        <span class="plan-badge">Más elegido</span>
+        <div class="plan-name">Plan Full Diversión</div>
+        <div class="price"><span class="cur">$</span><span class="num">69.900</span><span class="per">/ persona</span></div>
+        <p class="desc">Todo Multiparque sin límites por un día completo.</p>
+        <ul>
+          <li><i class="fas fa-check"></i> Atracciones ilimitadas</li>
+          <li><i class="fas fa-check"></i> Almuerzo incluido</li>
+          <li><i class="fas fa-check"></i> Acceso a zonas temáticas</li>
+          <li><i class="fas fa-check"></i> Foto souvenir</li>
+          <li><i class="fas fa-check"></i> Bebida de cortesía</li>
+        </ul>
+        <a class="btn btn-primary" href="#"><i class="fas fa-rocket"></i> Reservar ahora</a>
+      </div>
+
+      <div class="plan reveal">
+        <div class="plan-name">Plan Grupo</div>
+        <div class="price"><span class="cur">$</span><span class="num">49.900</span><span class="per">/ persona</span></div>
+        <p class="desc">A partir de 10 personas. Perfecto para colegios y empresas.</p>
+        <ul>
+          <li><i class="fas fa-check"></i> Todas las atracciones</li>
+          <li><i class="fas fa-check"></i> Guía personalizado</li>
+          <li><i class="fas fa-check"></i> Refrigerio incluido</li>
+          <li><i class="fas fa-check"></i> Descuento por cantidad</li>
+        </ul>
+        <a class="btn btn-pink" href="#"><i class="fas fa-users"></i> Cotizar</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EVENTS -->
+<section id="eventos" class="events">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow"><i class="fas fa-star"></i> Celebraciones</span>
+      <h2>Tu celebración,<br>a nuestra medida</h2>
+      <p>Diseñamos cada evento como una experiencia única. Cumpleaños, empresas, colegios — nosotros ponemos la magia.</p>
+    </div>
+    <div class="event-grid">
+      <div class="event e1 reveal">
+        <div class="img"><img src="assets/ig9.webp" alt=""/></div>
+        <div class="body">
+          <div class="ico"><i class="fas fa-cake-candles"></i></div>
+          <h3>Fiestas Infantiles</h3>
+          <p>Salones temáticos, animación, comida para los peques y un sinfín de atracciones para los invitados.</p>
+          <a href="#">Armar mi fiesta <i class="fas fa-arrow-right"></i></a>
+        </div>
+      </div>
+      <div class="event e2 reveal">
+        <div class="img"><img src="assets/eventos_empresariales.png" alt=""/></div>
+        <div class="body">
+          <div class="ico"><i class="fas fa-building"></i></div>
+          <h3>Eventos Empresariales</h3>
+          <p>Integraciones, fin de año, activaciones de marca. Espacios equipados y logística profesional.</p>
+          <a href="#">Solicitar propuesta <i class="fas fa-arrow-right"></i></a>
+        </div>
+      </div>
+      <div class="event e3 reveal">
+        <div class="img"><img src="assets/ig18.webp" alt=""/></div>
+        <div class="body">
+          <div class="ico"><i class="fas fa-school"></i></div>
+          <h3>Salidas Pedagógicas</h3>
+          <p>Aprender jugando en la naturaleza. Programas diseñados por edades y ejes temáticos curriculares.</p>
+          <a href="#">Agendar visita <i class="fas fa-arrow-right"></i></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="gallery">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow"><i class="fab fa-instagram"></i> @multiparque</span>
+      <h2>Momentos que se viven,<br>recuerdos que quedan</h2>
+      <p>Síguenos en redes y comparte tu visita con #VivoMultiparque</p>
+    </div>
+    <div class="gal-grid">
+      <a href="#" class="gal span2 reveal"><img src="assets/ig1.webp" alt=""/></a>
+      <a href="#" class="gal reveal"><img src="assets/ig2.webp" alt=""/></a>
+      <a href="#" class="gal reveal"><img src="assets/ig3.webp" alt=""/></a>
+      <a href="#" class="gal reveal"><img src="assets/ig4.webp" alt=""/></a>
+      <a href="#" class="gal reveal"><img src="assets/ig5.webp" alt=""/></a>
+      <a href="#" class="gal reveal"><img src="assets/ig6.webp" alt=""/></a>
+      <a href="#" class="gal reveal"><img src="assets/ig7.webp" alt=""/></a>
+      <a href="#" class="gal reveal"><img src="assets/ig8.webp" alt=""/></a>
+    </div>
+  </div>
+</section>
+
+<!-- CTA BAND -->
+<section class="cta-band">
+  <div class="container">
+    <h2>¿Listo para el día más divertido del año?</h2>
+    <div class="actions">
+      <a href="#planes" class="btn" style="background:var(--navy);color:#fff;box-shadow:0 6px 0 #15082e"><i class="fas fa-ticket"></i> Comprar boletos</a>
+      <a href="https://wa.me/+573214562331" class="btn btn-pink"><i class="fab fa-whatsapp"></i> Escríbenos</a>
+    </div>
+  </div>
+</section>
+
+<!-- LOCATION -->
+<section id="contacto" class="location">
+  <div class="container loc-grid">
+    <div class="loc-card reveal">
+      <span class="eyebrow" style="background:rgba(194,230,56,.15);color:var(--lime);border-color:rgba(194,230,56,.3)"><i class="fas fa-location-dot"></i> Nuestra ubicación</span>
+      <h2 style="margin-top:18px">Te esperamos<br>en Bogotá</h2>
+      <p>A pocos minutos del norte de la ciudad, con amplios parqueaderos y fácil acceso en transporte público.</p>
+
+      <div class="info-row">
+        <div class="ic"><i class="fas fa-map-marker-alt"></i></div>
+        <div><h4>Dirección</h4><p>Autonorte 224-60, Bogotá, Colombia</p></div>
+      </div>
+      <div class="info-row">
+        <div class="ic"><i class="fas fa-phone"></i></div>
+        <div><h4>Teléfono</h4><p>PBX (601) 747 0348</p></div>
+      </div>
+      <div class="info-row">
+        <div class="ic"><i class="fab fa-whatsapp"></i></div>
+        <div><h4>WhatsApp</h4><p>321 456 2331</p></div>
+      </div>
+      <div class="info-row">
+        <div class="ic"><i class="fas fa-envelope"></i></div>
+        <div><h4>Correo</h4><p>info@multiparque.com</p></div>
+      </div>
+      <div class="info-row">
+        <div class="ic"><i class="fas fa-clock"></i></div>
+        <div><h4>Horarios</h4><p>Lun–Vie 8am–6pm · Sáb, Dom y festivos 9am–6pm</p></div>
+      </div>
+
+      <div style="margin-top:28px;display:flex;gap:10px;flex-wrap:wrap">
+        <a href="#" class="btn btn-primary"><i class="fas fa-map"></i> Cómo llegar</a>
+        <a href="https://wa.me/+573214562331" class="btn btn-ghost"><i class="fab fa-whatsapp"></i> Chatear</a>
+      </div>
+    </div>
+
+    <div class="map reveal">
+      <img src="assets/mapa.webp" alt="Mapa Multiparque" onerror="this.style.display='none';this.parentElement.innerHTML='<div style=color:#fff;font-size:120px>📍</div>'"/>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="foot-grid">
+      <div class="foot-logo">
+        <div class="logo-wrap"><img src="assets/logo.webp" alt="Multiparque" /></div>
+        <p>Hace más de 40 años creando momentos inolvidables para las familias colombianas. Diversión, naturaleza y magia a un paso de casa.</p>
+        <div class="social-row">
+          <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+          <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+          <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+          <a href="#" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
+          <a href="https://wa.me/+573214562331" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+        </div>
+      </div>
+
+      <div>
+        <h5>Explorar</h5>
+        <ul>
+          <li><a href="#">Planea tu visita</a></li>
+          <li><a href="#">Atracciones</a></li>
+          <li><a href="#">Planes y precios</a></li>
+          <li><a href="#">Paseo comercial</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5>Celebraciones</h5>
+        <ul>
+          <li><a href="#">Fiestas infantiles</a></li>
+          <li><a href="#">Eventos empresariales</a></li>
+          <li><a href="#">Salidas pedagógicas</a></li>
+          <li><a href="#">Vacaciones recreativas</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5>Multiparque</h5>
+        <ul>
+          <li><a href="#">Nosotros</a></li>
+          <li><a href="#">Blog</a></li>
+          <li><a href="#">Trabaja con nosotros</a></li>
+          <li><a href="#">Políticas legales</a></li>
+          <li><a href="#">Contacto</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      © 2026 Multiparque · Todos los derechos reservados · Bogotá, Colombia
+    </div>
+  </div>
+</footer>
+
+<a href="https://wa.me/+573214562331?text=Hola%20Multiparque%20quisiera%20más%20información" class="wa" aria-label="WhatsApp">
+  <i class="fab fa-whatsapp"></i>
+</a>
+
+<script>
+  // Scroll reveal + counter trigger
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){
+        e.target.classList.add('in');
+        e.target.querySelectorAll('.count').forEach(animateCount);
+        if(e.target.classList.contains('count')) animateCount(e.target);
+        io.unobserve(e.target);
+      }
+    });
+  },{threshold:.15});
+  document.querySelectorAll('.reveal, .count').forEach(el=>io.observe(el));
+
+  // Counter animation
+  function animateCount(el){
+    if(el.dataset.done) return; el.dataset.done='1';
+    const to = parseFloat(el.dataset.to);
+    const decimals = parseInt(el.dataset.decimals||'0');
+    const dur = 1800; const start = performance.now();
+    const tick = (now)=>{
+      const p = Math.min(1,(now-start)/dur);
+      const eased = 1 - Math.pow(1-p,3);
+      const val = to * eased;
+      el.textContent = decimals ? val.toFixed(decimals) : Math.floor(val).toLocaleString('es-CO');
+      if(p<1) requestAnimationFrame(tick);
+      else el.textContent = decimals ? to.toFixed(decimals) : to.toLocaleString('es-CO');
+    };
+    requestAnimationFrame(tick);
+  }
+
+  // Sticky nav shadow + hero parallax
+  const nav=document.querySelector('header.nav');
+  const photos=document.querySelectorAll('.hero-visual .photo');
+  window.addEventListener('scroll',()=>{
+    const y = window.scrollY;
+    nav.style.boxShadow = y>20 ? '0 10px 30px -10px rgba(39,26,94,.15)' : 'none';
+    photos.forEach((p,i)=>{
+      const speed = (i%2===0?0.18:0.28);
+      p.style.setProperty('--ty',`${y*speed}px`);
+      p.style.transform = `translateY(${-y*speed}px) rotate(${p.classList.contains('p1')?-4:p.classList.contains('p2')?5:-3}deg)`;
+    });
+  },{passive:true});
+
+  // Hero parallax on mouse
+  const hero=document.querySelector('.hero-visual');
+  if(hero){
+    hero.addEventListener('mousemove',(e)=>{
+      const r=hero.getBoundingClientRect();
+      const mx=(e.clientX-r.left)/r.width-.5;
+      const my=(e.clientY-r.top)/r.height-.5;
+      hero.querySelectorAll('.bubble').forEach((b,i)=>{
+        const k=(i+1)*8;
+        b.style.translate=`${mx*k}px ${my*k}px`;
+      });
+    });
+    hero.addEventListener('mouseleave',()=>{
+      hero.querySelectorAll('.bubble').forEach(b=>b.style.translate='0 0');
+    });
+  }
+
+  // Tilt on cards
+  document.querySelectorAll('.service, .plan, .cbox, .event').forEach(c=>{
+    c.classList.add('tilt');
+    c.addEventListener('mousemove',(e)=>{
+      const r=c.getBoundingClientRect();
+      const mx=(e.clientX-r.left)/r.width-.5;
+      const my=(e.clientY-r.top)/r.height-.5;
+      c.style.transform=`perspective(900px) rotateY(${mx*6}deg) rotateX(${-my*5}deg) translateY(-6px)`;
+    });
+    c.addEventListener('mouseleave',()=>{ c.style.transform=''; });
+  });
+
+  // Floating background bubbles in hero
+  const heroSec=document.querySelector('.hero');
+  if(heroSec){
+    const colors=['#c2e638','#22b9ea','#ffd23f','#ff4f9a','#b28dff'];
+    for(let i=0;i<14;i++){
+      const d=document.createElement('div');
+      d.className='bg-float';
+      const s=18+Math.random()*50;
+      d.style.cssText=`width:${s}px;height:${s}px;background:${colors[i%colors.length]};top:${Math.random()*100}%;left:${Math.random()*100}%;animation-delay:${-Math.random()*12}s;animation-duration:${8+Math.random()*8}s`;
+      heroSec.appendChild(d);
+    }
+  }
+
+  // Close mobile menu on link click
+  document.querySelectorAll('#menu a').forEach(a=>{
+    a.addEventListener('click',()=>document.getElementById('menu').classList.remove('open'));
+  });
+</script>
+
+</body>
+</html>

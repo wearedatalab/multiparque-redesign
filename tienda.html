@@ -1,0 +1,929 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Tienda Multiparque · Boletos, combos y bonos</title>
+<meta name="description" content="Compra online tus boletos, combos familiares, fiestas infantiles y bonos de regalo. Pago seguro · Entrada sin filas."/>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
+<link rel="icon" type="image/webp" href="assets/logo.webp"/>
+<style>
+  :root{
+    --navy:#271a5e;
+    --navy-2:#1a0f46;
+    --lime:#c2e638;
+    --cyan:#22b9ea;
+    --yellow:#ffd23f;
+    --pink:#ff4f9a;
+    --orange:#ff7a3a;
+    --bg:#f7f3fe;
+    --ink:#13082f;
+    --muted:#6b628a;
+    --card:#fff;
+    --border:#eee4f7;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'Inter',system-ui,sans-serif;
+    background:var(--bg);color:var(--ink);line-height:1.55;
+  }
+  h1,h2,h3,h4,.display{font-family:'Fredoka',sans-serif;letter-spacing:-.02em;line-height:1.05}
+  a{color:inherit;text-decoration:none}
+  img{max-width:100%;display:block}
+  button{font-family:inherit;cursor:pointer}
+  .container{max-width:1320px;margin:0 auto;padding:0 24px}
+
+  /* ===== PROMO BAR ===== */
+  .promo{
+    background:linear-gradient(90deg,var(--pink),var(--orange),var(--yellow),var(--lime),var(--cyan),var(--pink));
+    background-size:300% 100%;animation:slidebg 12s linear infinite;
+    color:#fff;padding:11px 0;text-align:center;font-size:13.5px;font-weight:600;
+    overflow:hidden;
+  }
+  @keyframes slidebg{0%{background-position:0 0}100%{background-position:300% 0}}
+  .promo strong{background:rgba(255,255,255,.25);padding:2px 10px;border-radius:999px;margin:0 6px;letter-spacing:.05em}
+
+  /* ===== HEADER ===== */
+  header.nav{
+    position:sticky;top:0;z-index:50;
+    background:rgba(255,255,255,.94);backdrop-filter:blur(14px);
+    border-bottom:1px solid rgba(39,26,94,.08);
+  }
+  .nav-inner{display:flex;align-items:center;justify-content:space-between;gap:24px;height:82px}
+  .logo{display:flex;align-items:center;gap:8px}
+  .logo img{height:54px}
+  .logo-tag{background:var(--lime);color:var(--navy);padding:4px 10px;border-radius:999px;font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.07em;font-family:'Fredoka',sans-serif}
+
+  .search{
+    flex:1;max-width:520px;position:relative;
+  }
+  .search input{
+    width:100%;padding:14px 18px 14px 46px;border-radius:999px;
+    border:2px solid var(--border);background:#fff;font-size:14.5px;font-family:inherit;
+    transition:.25s;color:var(--ink);
+  }
+  .search input:focus{outline:0;border-color:var(--navy);box-shadow:0 0 0 4px rgba(39,26,94,.08)}
+  .search i{position:absolute;left:18px;top:50%;transform:translateY(-50%);color:var(--muted)}
+
+  .nav-actions{display:flex;align-items:center;gap:8px}
+  .icn-btn{
+    width:44px;height:44px;border-radius:50%;border:0;background:transparent;
+    display:inline-flex;align-items:center;justify-content:center;font-size:16px;color:var(--navy);
+    position:relative;transition:.2s;
+  }
+  .icn-btn:hover{background:var(--border)}
+  .icn-btn .dot{
+    position:absolute;top:8px;right:8px;width:8px;height:8px;border-radius:50%;
+    background:var(--pink);border:2px solid #fff;
+  }
+  .cart-btn{
+    background:var(--navy);color:#fff;padding:12px 20px;border-radius:999px;
+    display:inline-flex;align-items:center;gap:10px;font-weight:700;font-size:14px;border:0;
+    transition:.25s;position:relative;
+  }
+  .cart-btn:hover{transform:translateY(-2px);box-shadow:0 10px 20px -6px rgba(39,26,94,.4)}
+  .cart-btn .count{
+    background:var(--lime);color:var(--navy);padding:2px 8px;border-radius:999px;font-size:12px;font-weight:800;min-width:22px;text-align:center;
+  }
+
+  /* ===== HERO BANNER ===== */
+  .hero{
+    background:linear-gradient(135deg,var(--navy),#3a2580);
+    color:#fff;padding:56px 0 52px;position:relative;overflow:hidden;
+  }
+  .hero::before,.hero::after{
+    content:"";position:absolute;border-radius:50%;
+  }
+  .hero::before{width:420px;height:420px;background:radial-gradient(circle,rgba(194,230,56,.3),transparent 65%);top:-120px;right:-80px}
+  .hero::after{width:360px;height:360px;background:radial-gradient(circle,rgba(34,185,234,.3),transparent 65%);bottom:-140px;left:-80px}
+  .hero-grid{
+    display:grid;grid-template-columns:1.3fr .7fr;gap:40px;align-items:center;position:relative;z-index:2;
+  }
+  .hero .eyebrow{
+    display:inline-flex;align-items:center;gap:8px;
+    background:rgba(194,230,56,.15);color:var(--lime);
+    padding:7px 14px;border-radius:999px;font-size:12.5px;font-weight:700;
+    border:1px solid rgba(194,230,56,.3);margin-bottom:18px;text-transform:uppercase;letter-spacing:.06em;
+  }
+  .hero h1{font-size:clamp(34px,4vw,52px);font-weight:700;margin-bottom:14px}
+  .hero h1 .grad{
+    background:linear-gradient(90deg,var(--lime),var(--yellow));
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .hero p{color:#d7cdf0;max-width:550px;font-size:16px;margin-bottom:24px}
+  .hero-feats{display:flex;gap:28px;flex-wrap:wrap;font-size:13.5px}
+  .hero-feats span{display:inline-flex;align-items:center;gap:8px}
+  .hero-feats i{color:var(--lime)}
+
+  .hero-card{
+    background:#fff;border-radius:24px;padding:22px;color:var(--ink);
+    box-shadow:0 30px 60px -20px rgba(0,0,0,.4);transform:rotate(2deg);
+    position:relative;
+  }
+  .hero-card::before{
+    content:"OFERTA";position:absolute;top:-14px;right:20px;
+    background:var(--pink);color:#fff;padding:6px 14px;border-radius:999px;
+    font-size:11px;font-weight:800;letter-spacing:.08em;
+  }
+  .hero-card .thumb{height:140px;background:linear-gradient(135deg,var(--pink),var(--orange));border-radius:16px;margin-bottom:14px;overflow:hidden}
+  .hero-card .thumb img{width:100%;height:100%;object-fit:cover}
+  .hero-card h3{font-size:20px;margin-bottom:6px}
+  .hero-card .price-row{display:flex;align-items:baseline;gap:10px;margin:6px 0 14px}
+  .hero-card .old{color:var(--muted);text-decoration:line-through;font-size:13px}
+  .hero-card .now{font-family:'Fredoka',sans-serif;font-size:28px;color:var(--navy);font-weight:700}
+  .hero-card button{
+    width:100%;padding:12px;border-radius:14px;border:0;background:var(--lime);color:var(--navy);font-weight:800;font-size:13.5px;text-transform:uppercase;letter-spacing:.05em;
+    transition:.2s;
+  }
+  .hero-card button:hover{background:var(--navy);color:var(--lime)}
+
+  /* ===== FILTERS ===== */
+  .toolbar{
+    background:#fff;border-bottom:1px solid var(--border);
+    position:sticky;top:82px;z-index:40;
+  }
+  .toolbar-inner{
+    display:flex;align-items:center;gap:16px;padding:16px 0;flex-wrap:wrap;
+  }
+  .chips{display:flex;gap:8px;flex-wrap:wrap;flex:1}
+  .chip{
+    background:var(--bg);border:2px solid transparent;color:var(--navy);
+    padding:9px 18px;border-radius:999px;font-size:13.5px;font-weight:600;cursor:pointer;
+    transition:.2s;display:inline-flex;align-items:center;gap:8px;
+  }
+  .chip:hover{border-color:var(--border)}
+  .chip.active{background:var(--navy);color:#fff}
+  .chip .badge{
+    background:var(--lime);color:var(--navy);padding:1px 8px;border-radius:999px;font-size:11px;font-weight:800;
+  }
+  .chip.active .badge{background:var(--lime);color:var(--navy)}
+
+  .sort{
+    display:inline-flex;align-items:center;gap:8px;padding:9px 14px;
+    border-radius:999px;background:var(--bg);border:2px solid var(--border);
+    font-size:13.5px;font-weight:600;color:var(--navy);
+  }
+  .sort select{background:transparent;border:0;font-family:inherit;font-weight:600;color:inherit;font-size:13.5px;outline:0;cursor:pointer}
+
+  /* ===== PRODUCT GRID ===== */
+  .shop{padding:40px 0 100px}
+  .shop-head{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:20px;flex-wrap:wrap;gap:12px}
+  .shop-head h2{font-size:28px}
+  .shop-head .results{color:var(--muted);font-size:14px}
+
+  .grid{
+    display:grid;grid-template-columns:repeat(4,1fr);gap:24px;
+  }
+  .product{
+    background:var(--card);border-radius:24px;overflow:hidden;border:2px solid var(--border);
+    transition:.3s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column;position:relative;
+  }
+  .product:hover{transform:translateY(-6px);border-color:transparent;box-shadow:0 30px 50px -18px rgba(39,26,94,.25)}
+  .product .thumb{
+    position:relative;aspect-ratio:4/3;overflow:hidden;background:var(--bg);
+  }
+  .product .thumb img{width:100%;height:100%;object-fit:cover;transition:.5s}
+  .product:hover .thumb img{transform:scale(1.08)}
+  .product .badges{position:absolute;top:14px;left:14px;display:flex;flex-direction:column;gap:6px;z-index:2}
+  .product .badge{
+    padding:5px 10px;border-radius:999px;font-size:11px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;
+  }
+  .b-pink{background:var(--pink);color:#fff}
+  .b-lime{background:var(--lime);color:var(--navy)}
+  .b-yellow{background:var(--yellow);color:var(--navy)}
+  .b-cyan{background:var(--cyan);color:#fff}
+
+  .heart{
+    position:absolute;top:14px;right:14px;z-index:2;
+    width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.95);
+    display:inline-flex;align-items:center;justify-content:center;color:var(--muted);
+    border:0;transition:.2s;
+  }
+  .heart:hover,.heart.on{color:var(--pink);background:#fff}
+  .heart.on i{font-weight:900}
+
+  .product .body{padding:18px 18px 20px;display:flex;flex-direction:column;flex-grow:1}
+  .product .cat{font-size:11.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;font-weight:700;margin-bottom:6px}
+  .product h3{font-family:'Fredoka',sans-serif;font-size:19px;font-weight:700;margin-bottom:6px;color:var(--navy)}
+  .product .desc{font-size:13px;color:var(--muted);margin-bottom:14px;flex-grow:1;min-height:36px}
+  .product .price-row{display:flex;align-items:baseline;gap:10px;margin-bottom:14px;flex-wrap:wrap}
+  .product .old{color:var(--muted);text-decoration:line-through;font-size:13px}
+  .product .now{font-family:'Fredoka',sans-serif;font-size:26px;color:var(--navy);font-weight:700;line-height:1}
+  .product .per{font-size:12px;color:var(--muted);margin-left:2px}
+  .product .disc{
+    background:#ffe9f2;color:var(--pink);padding:2px 8px;border-radius:999px;font-size:11px;font-weight:800;letter-spacing:.05em;
+  }
+  .product .rating{display:flex;align-items:center;gap:4px;font-size:12px;color:var(--muted);margin-bottom:12px}
+  .product .rating i{color:var(--yellow);font-size:12px}
+  .product .add{
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    padding:13px;border-radius:14px;background:var(--navy);color:#fff;border:0;
+    font-weight:700;font-size:13.5px;text-transform:uppercase;letter-spacing:.05em;
+    transition:.25s;
+  }
+  .product .add:hover{background:var(--lime);color:var(--navy)}
+
+  /* ===== TRUST STRIP ===== */
+  .trust{
+    background:#fff;padding:46px 0;border-top:1px solid var(--border);
+  }
+  .trust-grid{
+    display:grid;grid-template-columns:repeat(4,1fr);gap:24px;
+  }
+  .trust-it{display:flex;align-items:center;gap:16px}
+  .trust-it .ic{
+    width:54px;height:54px;border-radius:16px;display:inline-flex;align-items:center;justify-content:center;font-size:20px;color:var(--navy);background:var(--bg);flex-shrink:0;
+  }
+  .trust-it .ic.pink{background:#ffe9f2;color:var(--pink)}
+  .trust-it .ic.cyan{background:#e0f6fd;color:var(--cyan)}
+  .trust-it .ic.lime{background:#f1fbd4;color:#82ab1d}
+  .trust-it .ic.yellow{background:#fff6d6;color:#c9a517}
+  .trust-it h4{font-size:15px;margin-bottom:2px;color:var(--navy)}
+  .trust-it p{font-size:13px;color:var(--muted)}
+
+  /* ===== FOOTER ===== */
+  footer{background:var(--navy-2);color:#bfb0e8;padding:54px 0 26px}
+  .foot-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:40px;margin-bottom:34px}
+  .foot-grid h5{color:#fff;font-family:'Fredoka',sans-serif;font-size:15px;margin-bottom:14px}
+  .foot-grid ul{list-style:none}
+  .foot-grid ul li{padding:4px 0}
+  .foot-grid a{font-size:13.5px}
+  .foot-grid a:hover{color:var(--lime)}
+  .foot-logo-wrap{display:inline-flex;padding:10px 14px;border-radius:14px;background:#fff;margin-bottom:14px}
+  .foot-logo-wrap img{height:44px}
+  .foot-bottom{border-top:1px solid rgba(255,255,255,.08);padding-top:18px;text-align:center;font-size:12.5px}
+  .pay-methods{display:flex;gap:10px;margin-top:12px;flex-wrap:wrap}
+  .pay{background:rgba(255,255,255,.08);color:#fff;padding:6px 12px;border-radius:8px;font-size:11px;font-weight:700;letter-spacing:.05em}
+
+  /* ===== CART DRAWER ===== */
+  .cart-overlay{
+    position:fixed;inset:0;background:rgba(10,5,30,.5);backdrop-filter:blur(4px);
+    opacity:0;pointer-events:none;transition:.3s;z-index:90;
+  }
+  .cart-overlay.open{opacity:1;pointer-events:auto}
+  .cart-drawer{
+    position:fixed;top:0;right:0;height:100%;width:420px;max-width:100%;
+    background:#fff;z-index:100;transform:translateX(100%);transition:.35s cubic-bezier(.2,.8,.2,1);
+    display:flex;flex-direction:column;box-shadow:-20px 0 60px rgba(0,0,0,.2);
+  }
+  .cart-drawer.open{transform:translateX(0)}
+  .cart-head{
+    padding:22px 24px;border-bottom:1px solid var(--border);
+    display:flex;align-items:center;justify-content:space-between;
+  }
+  .cart-head h3{font-size:20px}
+  .cart-head .close{width:40px;height:40px;border-radius:50%;border:0;background:var(--bg);color:var(--navy);font-size:18px}
+  .cart-body{padding:20px 24px;overflow-y:auto;flex-grow:1}
+  .cart-empty{text-align:center;padding:40px 20px;color:var(--muted)}
+  .cart-empty .ic{font-size:48px;color:var(--border);margin-bottom:14px}
+  .cart-empty h4{font-size:18px;margin-bottom:6px;color:var(--navy)}
+  .ci{
+    display:flex;gap:12px;padding:14px 0;border-bottom:1px dashed var(--border);
+  }
+  .ci:last-child{border:0}
+  .ci .thumb{width:68px;height:68px;border-radius:12px;background:var(--bg);overflow:hidden;flex-shrink:0}
+  .ci .thumb img{width:100%;height:100%;object-fit:cover}
+  .ci-info{flex:1;min-width:0}
+  .ci-info h4{font-size:14.5px;color:var(--navy);margin-bottom:4px}
+  .ci-info .p{font-size:13px;color:var(--muted)}
+  .ci-info .price{font-family:'Fredoka',sans-serif;font-size:16px;color:var(--navy);font-weight:700;margin-top:4px}
+  .qty{
+    display:inline-flex;align-items:center;gap:0;background:var(--bg);border-radius:999px;margin-top:8px;
+  }
+  .qty button{
+    width:28px;height:28px;border:0;background:transparent;color:var(--navy);font-weight:800;font-size:14px;
+  }
+  .qty span{font-weight:700;font-size:14px;min-width:28px;text-align:center;color:var(--navy)}
+  .ci-del{width:32px;height:32px;border:0;border-radius:50%;background:transparent;color:var(--muted);align-self:flex-start;transition:.2s}
+  .ci-del:hover{background:#ffe9f2;color:var(--pink)}
+
+  .cart-foot{border-top:1px solid var(--border);padding:20px 24px;background:var(--bg)}
+  .sum-row{display:flex;justify-content:space-between;padding:6px 0;font-size:14px;color:var(--muted)}
+  .sum-row.total{font-size:18px;color:var(--navy);font-weight:700;margin-top:8px;padding-top:14px;border-top:1px solid var(--border)}
+  .sum-row.total .val{font-family:'Fredoka',sans-serif;font-size:24px}
+  .btn-checkout{
+    width:100%;padding:15px;border-radius:14px;background:var(--lime);color:var(--navy);
+    font-weight:800;font-size:14px;border:0;text-transform:uppercase;letter-spacing:.05em;
+    margin-top:14px;transition:.2s;display:inline-flex;align-items:center;justify-content:center;gap:10px;
+    box-shadow:0 6px 0 #9cc025;
+  }
+  .btn-checkout:hover{transform:translateY(-2px);box-shadow:0 8px 0 #9cc025}
+  .btn-checkout:active{transform:translateY(2px);box-shadow:0 2px 0 #9cc025}
+
+  .added-pop{
+    position:fixed;bottom:30px;left:50%;transform:translate(-50%,120%);z-index:200;
+    background:var(--navy);color:#fff;padding:14px 22px;border-radius:999px;
+    display:inline-flex;align-items:center;gap:10px;font-weight:600;font-size:14px;
+    box-shadow:0 20px 40px rgba(0,0,0,.3);transition:.35s cubic-bezier(.2,.8,.2,1);
+  }
+  .added-pop i{color:var(--lime);font-size:18px}
+  .added-pop.show{transform:translate(-50%,0)}
+
+  /* ===== HORIZONTAL RAILS (mobile pattern, Rappi-style) ===== */
+  .rails{display:none}
+  .rail{margin-bottom:24px}
+  .rail-head{display:flex;align-items:baseline;justify-content:space-between;padding:0 20px 10px}
+  .rail-head h3{font-family:'Fredoka',sans-serif;font-size:18px;color:var(--navy)}
+  .rail-head a{color:var(--pink);font-size:12.5px;font-weight:700;text-transform:uppercase;letter-spacing:.05em}
+  .rail-track{
+    display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;
+    padding:4px 20px 14px;scrollbar-width:none;-webkit-overflow-scrolling:touch;
+  }
+  .rail-track::-webkit-scrollbar{display:none}
+  .rail-card{
+    scroll-snap-align:start;flex:0 0 62%;min-width:220px;max-width:240px;
+    background:#fff;border-radius:18px;overflow:hidden;border:1.5px solid var(--border);
+    display:flex;flex-direction:column;position:relative;
+  }
+  .rail-card .thumb{aspect-ratio:4/3;overflow:hidden;background:var(--bg);position:relative}
+  .rail-card .thumb img{width:100%;height:100%;object-fit:cover}
+  .rail-card .badge{
+    position:absolute;top:8px;left:8px;padding:3px 8px;border-radius:999px;font-size:10px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;
+  }
+  .rail-card .body{padding:10px 12px 12px;display:flex;flex-direction:column;flex:1}
+  .rail-card h4{font-family:'Fredoka',sans-serif;font-size:14px;color:var(--navy);line-height:1.15;margin-bottom:6px;font-weight:600}
+  .rail-card .pr{display:flex;align-items:baseline;gap:6px;margin-top:auto;margin-bottom:8px}
+  .rail-card .pr .old{color:var(--muted);text-decoration:line-through;font-size:11px}
+  .rail-card .pr .now{font-family:'Fredoka',sans-serif;font-size:17px;color:var(--navy);font-weight:700;line-height:1}
+  .rail-card .add{
+    width:100%;padding:9px;border-radius:10px;border:0;background:var(--navy);color:#fff;
+    font-weight:700;font-size:12px;text-transform:uppercase;letter-spacing:.04em;
+    display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  }
+  .rail-card .add:active{transform:scale(.97)}
+  .rail-card .add.added{background:var(--lime);color:var(--navy)}
+
+  /* Hero mobile compact */
+  .hero-mobile{display:none}
+
+  /* Bottom nav on mobile */
+  .bottom-cart{
+    display:none;position:fixed;bottom:14px;left:14px;right:14px;z-index:80;
+    background:var(--navy);color:#fff;padding:14px 20px;border-radius:999px;
+    align-items:center;justify-content:space-between;gap:12px;
+    box-shadow:0 15px 30px -8px rgba(39,26,94,.5);
+    animation:slideUp .35s cubic-bezier(.2,.8,.2,1);
+  }
+  @keyframes slideUp{from{transform:translateY(120%)}to{transform:translateY(0)}}
+  @media (max-width:700px){
+    .bottom-cart.show{display:flex}
+  }
+  .bottom-cart .left{display:flex;align-items:center;gap:12px}
+  .bottom-cart .qty-pill{
+    background:var(--lime);color:var(--navy);font-weight:800;font-size:13px;
+    padding:4px 10px;border-radius:999px;min-width:28px;text-align:center;
+  }
+  .bottom-cart .lbl{font-size:13px;font-weight:600;opacity:.8}
+  .bottom-cart .amt{font-family:'Fredoka',sans-serif;font-size:17px;font-weight:700;line-height:1}
+  .bottom-cart .go{
+    background:var(--lime);color:var(--navy);padding:8px 14px;border-radius:999px;font-weight:800;font-size:12px;text-transform:uppercase;letter-spacing:.04em;border:0;
+    display:inline-flex;align-items:center;gap:6px;
+  }
+
+  /* Responsive */
+  @media (max-width:980px){
+    .hero-grid{grid-template-columns:1fr}
+    .hero-card{max-width:380px;margin:0 auto;transform:rotate(0)}
+    .grid{grid-template-columns:repeat(2,1fr)}
+    .trust-grid{grid-template-columns:repeat(2,1fr)}
+    .foot-grid{grid-template-columns:1fr 1fr;gap:26px}
+    .search{display:none}
+    .toolbar{top:82px;overflow-x:auto}
+    .toolbar-inner{flex-wrap:nowrap;overflow-x:auto}
+    .chips{flex-wrap:nowrap;overflow-x:auto;padding-bottom:2px}
+    .chip{white-space:nowrap;flex-shrink:0}
+  }
+
+  /* ===== MOBILE (<=700px) — zero-scroll-above-fold ===== */
+  @media (max-width:700px){
+    .container{padding:0 16px}
+    /* Hide desktop hero, sort, shop grid */
+    .hero, .shop, .sort{display:none}
+    .hero-mobile{display:block}
+    .rails{display:block}
+    /* Ultra compact header */
+    header.nav{background:#fff;border-bottom:1px solid var(--border)}
+    .nav-inner{height:56px;gap:8px}
+    .logo img{height:38px}
+    .logo-tag{font-size:9.5px;padding:3px 7px}
+    .nav-actions{gap:2px}
+    .icn-btn{width:38px;height:38px;font-size:15px}
+    .cart-btn{padding:9px 14px;font-size:12.5px;gap:6px}
+    .cart-btn .lbl{display:none}
+    .cart-btn .count{padding:1px 6px;font-size:11px;min-width:18px}
+    /* Compact promo */
+    .promo{font-size:12px;padding:8px 12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .promo strong{padding:1px 7px;font-size:11px}
+    /* Compact hero mobile */
+    .hero-mobile{
+      background:linear-gradient(135deg,var(--navy),#3a2580);color:#fff;
+      padding:14px 16px 16px;position:relative;overflow:hidden;
+    }
+    .hero-mobile::before{
+      content:"";position:absolute;top:-40px;right:-40px;width:180px;height:180px;border-radius:50%;
+      background:radial-gradient(circle,rgba(194,230,56,.3),transparent 65%);
+    }
+    .hero-mobile .chip-lbl{
+      display:inline-flex;gap:6px;align-items:center;font-size:10.5px;font-weight:700;
+      background:rgba(194,230,56,.15);color:var(--lime);padding:4px 9px;border-radius:999px;
+      text-transform:uppercase;letter-spacing:.06em;margin-bottom:6px;
+    }
+    .hero-mobile h1{font-size:19px;line-height:1.15;font-weight:700;margin-bottom:4px}
+    .hero-mobile h1 .grad{background:linear-gradient(90deg,var(--lime),var(--yellow));-webkit-background-clip:text;background-clip:text;color:transparent}
+    .hero-mobile p{font-size:11.5px;color:#d7cdf0;margin-bottom:8px;max-width:280px}
+    .hero-mobile .mini-feats{display:flex;gap:10px;flex-wrap:wrap;font-size:10.5px}
+    .hero-mobile .mini-feats span{display:inline-flex;align-items:center;gap:4px}
+    .hero-mobile .mini-feats i{color:var(--lime);font-size:9.5px}
+    /* Sticky filter bar */
+    .toolbar{top:56px;padding:0}
+    .toolbar-inner{padding:10px 16px;gap:0}
+    .chips{gap:6px;padding-bottom:0}
+    .chip{padding:7px 13px;font-size:12.5px;gap:5px}
+    .chip i{font-size:11px}
+    .chip .badge{display:none}
+    /* Rails */
+    .rails{padding:14px 0 110px;background:var(--bg)}
+    .rail-head{padding:0 16px 8px}
+    .rail-head h3{font-size:16px}
+    .rail-track{padding:4px 16px 10px;gap:10px}
+    .rail-card{flex:0 0 160px;max-width:160px;border-radius:14px}
+    .rail-card h4{font-size:12.5px;min-height:30px}
+    .rail-card .pr .now{font-size:15px}
+    .rail-card .pr .old{font-size:10px}
+    .rail-card .add{padding:8px;font-size:11px;border-radius:8px}
+    /* Trust compact */
+    .trust{padding:22px 0}
+    .trust-grid{grid-template-columns:repeat(2,1fr);gap:14px}
+    .trust-it{gap:10px}
+    .trust-it .ic{width:40px;height:40px;font-size:15px;border-radius:12px}
+    .trust-it h4{font-size:13px}
+    .trust-it p{font-size:11.5px}
+    /* Footer compact */
+    footer{padding:32px 0 90px}
+    .foot-grid{grid-template-columns:1fr 1fr;gap:22px;margin-bottom:22px}
+    .foot-grid h5{font-size:13px;margin-bottom:8px}
+    .foot-grid a{font-size:12.5px}
+    .foot-grid ul li{padding:3px 0}
+    .foot-logo-wrap img{height:36px}
+    .foot-bottom{font-size:11px}
+    /* Cart drawer becomes bottom sheet */
+    .cart-drawer{
+      top:auto;bottom:0;right:0;left:0;height:86vh;width:100%;max-width:100%;
+      border-radius:24px 24px 0 0;transform:translateY(100%);
+      box-shadow:0 -20px 60px rgba(0,0,0,.2);
+    }
+    .cart-drawer.open{transform:translateY(0)}
+    .cart-drawer::before{
+      content:"";display:block;width:44px;height:4px;background:var(--border);
+      border-radius:999px;margin:8px auto 0;
+    }
+    .cart-head{padding:14px 20px}
+    .cart-head h3{font-size:17px}
+    .cart-body{padding:14px 20px}
+    .cart-foot{padding:16px 20px 20px}
+    /* Bottom nav cart */
+    .bottom-cart{padding:10px 14px}
+    .bottom-cart .qty-pill{font-size:12px;padding:3px 9px}
+    .bottom-cart .amt{font-size:15px}
+    .bottom-cart .go{padding:7px 12px;font-size:11px}
+  }
+  @media (max-width:380px){
+    .rail-card{flex:0 0 146px;max-width:146px}
+    .chip{padding:6px 11px;font-size:11.5px}
+  }
+</style>
+</head>
+<body>
+
+<!-- PROMO BAR -->
+<div class="promo">
+  <i class="fas fa-bolt"></i> &nbsp;PROMO DE TEMPORADA · Usa el código <strong>DIVERSION20</strong> y obtén <strong>20% OFF</strong> en todos los combos &nbsp;<i class="fas fa-bolt"></i>
+</div>
+
+<!-- HEADER -->
+<header class="nav">
+  <div class="container nav-inner">
+    <a href="index.html" class="logo">
+      <img src="assets/logo.webp" alt="Multiparque"/>
+      <span class="logo-tag">Tienda</span>
+    </a>
+    <div class="search">
+      <i class="fas fa-search"></i>
+      <input id="q" type="text" placeholder="Buscar boletos, combos, fiestas…"/>
+    </div>
+    <div class="nav-actions">
+      <button class="icn-btn" title="Favoritos"><i class="far fa-heart"></i><span class="dot"></span></button>
+      <button class="icn-btn" title="Mi cuenta"><i class="far fa-user"></i></button>
+      <button class="cart-btn" id="openCart">
+        <i class="fas fa-cart-shopping"></i>
+        <span class="lbl">Carrito</span>
+        <span class="count" id="cartCount">0</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- HERO MOBILE (compact) -->
+<section class="hero-mobile">
+  <span class="chip-lbl"><i class="fas fa-tag"></i> Tienda oficial</span>
+  <h1>Compra <span class="grad">sin filas</span></h1>
+  <p>Boletos, combos, fiestas y bonos. Entrada al instante.</p>
+  <div class="mini-feats">
+    <span><i class="fas fa-shield-halved"></i>Pago seguro</span>
+    <span><i class="fas fa-mobile-screen"></i>QR al correo</span>
+    <span><i class="fas fa-bolt"></i>Entrada inmediata</span>
+  </div>
+</section>
+
+<!-- HERO DESKTOP -->
+<section class="hero">
+  <div class="container hero-grid">
+    <div>
+      <span class="eyebrow"><i class="fas fa-tag"></i> Tienda oficial</span>
+      <h1>Compra tus boletos online<br><span class="grad">sin filas, al mejor precio</span></h1>
+      <p>Boletos individuales, combos familiares, fiestas, vacaciones y bonos de regalo. Entrada garantizada y descuentos exclusivos.</p>
+      <div class="hero-feats">
+        <span><i class="fas fa-shield-halved"></i> Pago 100% seguro</span>
+        <span><i class="fas fa-mobile-screen"></i> QR al correo</span>
+        <span><i class="fas fa-rotate"></i> Cambios fáciles</span>
+        <span><i class="fas fa-headset"></i> Soporte 24/7</span>
+      </div>
+    </div>
+    <div class="hero-card">
+      <div class="thumb"><img src="assets/ig4.webp" alt=""/></div>
+      <div class="cat" style="font-size:11.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;font-weight:700">Producto destacado</div>
+      <h3>Combo Familiar 4 Pasaportes</h3>
+      <div class="price-row">
+        <span class="old">$279.600</span>
+        <span class="now">$139.900</span>
+      </div>
+      <button onclick="addToCart(3,this)">Agregar al carrito</button>
+    </div>
+  </div>
+</section>
+
+<!-- TOOLBAR -->
+<div class="toolbar">
+  <div class="container toolbar-inner">
+    <div class="chips" id="chips">
+      <button class="chip active" data-cat="all"><i class="fas fa-border-all"></i> Todos <span class="badge" id="cAll">0</span></button>
+      <button class="chip" data-cat="boletos"><i class="fas fa-ticket"></i> Boletos</button>
+      <button class="chip" data-cat="combos"><i class="fas fa-gift"></i> Combos</button>
+      <button class="chip" data-cat="fiestas"><i class="fas fa-cake-candles"></i> Fiestas</button>
+      <button class="chip" data-cat="empresas"><i class="fas fa-briefcase"></i> Empresas</button>
+      <button class="chip" data-cat="colegios"><i class="fas fa-school"></i> Colegios</button>
+      <button class="chip" data-cat="bonos"><i class="fas fa-award"></i> Bonos</button>
+    </div>
+    <div class="sort">
+      <i class="fas fa-arrow-down-wide-short"></i>
+      <select id="sort">
+        <option value="pop">Más populares</option>
+        <option value="low">Menor precio</option>
+        <option value="high">Mayor precio</option>
+        <option value="disc">Mayor descuento</option>
+      </select>
+    </div>
+  </div>
+</div>
+
+<!-- SHOP GRID (desktop) -->
+<section class="shop">
+  <div class="container">
+    <div class="shop-head">
+      <h2 id="shopTitle">Todos los productos</h2>
+      <div class="results" id="resultsCount"></div>
+    </div>
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+<!-- RAILS (mobile, horizontal scroll by category) -->
+<section class="rails" id="rails"></section>
+
+<!-- TRUST STRIP -->
+<section class="trust">
+  <div class="container trust-grid">
+    <div class="trust-it">
+      <div class="ic pink"><i class="fas fa-shield-halved"></i></div>
+      <div><h4>Pago seguro</h4><p>Encriptación SSL · PCI DSS</p></div>
+    </div>
+    <div class="trust-it">
+      <div class="ic cyan"><i class="fas fa-bolt"></i></div>
+      <div><h4>Entrada inmediata</h4><p>Tu QR llega al instante</p></div>
+    </div>
+    <div class="trust-it">
+      <div class="ic lime"><i class="fas fa-rotate"></i></div>
+      <div><h4>Cambios fáciles</h4><p>Reprograma sin costo</p></div>
+    </div>
+    <div class="trust-it">
+      <div class="ic yellow"><i class="fas fa-headset"></i></div>
+      <div><h4>Soporte WhatsApp</h4><p>321 456 2331</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="foot-grid">
+      <div>
+        <div class="foot-logo-wrap"><img src="assets/logo.webp" alt="Multiparque"/></div>
+        <p style="font-size:13.5px;max-width:320px">Tienda oficial Multiparque. Compra 100% segura, entrada sin filas y soporte directo con nosotros.</p>
+        <div class="pay-methods">
+          <span class="pay">VISA</span>
+          <span class="pay">MASTERCARD</span>
+          <span class="pay">PSE</span>
+          <span class="pay">NEQUI</span>
+          <span class="pay">DAVIPLATA</span>
+        </div>
+      </div>
+      <div>
+        <h5>Tienda</h5>
+        <ul>
+          <li><a href="#">Todos los productos</a></li>
+          <li><a href="#">Promociones</a></li>
+          <li><a href="#">Bonos de regalo</a></li>
+          <li><a href="#">Paquetes corporativos</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5>Ayuda</h5>
+        <ul>
+          <li><a href="#">Cómo comprar</a></li>
+          <li><a href="#">Cambios y reembolsos</a></li>
+          <li><a href="#">Preguntas frecuentes</a></li>
+          <li><a href="#">Contacto</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5>Multiparque</h5>
+        <ul>
+          <li><a href="index.html">Volver a la página</a></li>
+          <li><a href="#">Planea tu visita</a></li>
+          <li><a href="#">Términos y condiciones</a></li>
+          <li><a href="#">Política de privacidad</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">© 2026 Multiparque · Tienda oficial · Autonorte 224-60, Bogotá · PBX (601) 747 0348</div>
+  </div>
+</footer>
+
+<!-- CART DRAWER -->
+<div class="cart-overlay" id="cartOverlay"></div>
+<aside class="cart-drawer" id="cartDrawer">
+  <div class="cart-head">
+    <h3><i class="fas fa-cart-shopping"></i> Tu carrito</h3>
+    <button class="close" id="closeCart" aria-label="Cerrar"><i class="fas fa-xmark"></i></button>
+  </div>
+  <div class="cart-body" id="cartBody"></div>
+  <div class="cart-foot" id="cartFoot" style="display:none">
+    <div class="sum-row"><span>Subtotal</span><span class="val" id="subtotal">$0</span></div>
+    <div class="sum-row"><span>Descuento promo</span><span class="val" style="color:var(--pink)" id="discount">–$0</span></div>
+    <div class="sum-row total"><span>Total</span><span class="val" id="total">$0</span></div>
+    <button class="btn-checkout"><i class="fas fa-lock"></i> Ir a pagar</button>
+    <p style="text-align:center;font-size:12px;color:var(--muted);margin-top:10px"><i class="fas fa-shield-halved" style="color:var(--lime)"></i> Compra 100% segura</p>
+  </div>
+</aside>
+
+<div class="added-pop" id="pop"><i class="fas fa-check-circle"></i> <span>¡Producto agregado al carrito!</span></div>
+
+<!-- Fixed bottom cart (mobile) -->
+<button class="bottom-cart" id="bottomCart" type="button">
+  <span class="left">
+    <span class="qty-pill" id="bcQty">0</span>
+    <span><span class="lbl">Carrito</span><br/><span class="amt" id="bcAmt">$0</span></span>
+  </span>
+  <span class="go">Ver carrito <i class="fas fa-arrow-right"></i></span>
+</button>
+
+<script>
+  // ===== PRODUCTS =====
+  const PRODUCTS = [
+    {id:1, cat:'boletos', name:'Pasaporte General', desc:'Acceso al parque + 5 atracciones', img:'assets/ig4.webp', price:35000, old:null, rating:4.6, reviews:128, badges:['b-cyan|POPULAR'], pop:10},
+    {id:2, cat:'boletos', name:'Pasaporte Full Diversión', desc:'Acceso ilimitado + almuerzo + foto souvenir', img:'assets/ig11.webp', price:69900, old:89900, rating:4.9, reviews:342, badges:['b-pink|OFERTA','b-lime|TOP'], pop:20},
+    {id:3, cat:'combos', name:'Combo Familiar 4 Pasaportes', desc:'Ideal para familias · Hasta 4 personas', img:'assets/ig10.webp', price:139900, old:279600, rating:4.8, reviews:211, badges:['b-pink|50% OFF'], pop:19},
+    {id:4, cat:'combos', name:'Combo Pareja Full', desc:'2 pasaportes + almuerzo + postre', img:'assets/ig15.webp', price:119900, old:139800, rating:4.7, reviews:96, badges:['b-yellow|NUEVO'], pop:14},
+    {id:5, cat:'fiestas', name:'Fiesta Infantil Básica', desc:'Hasta 15 niños · 3 horas · Animación', img:'assets/ig17.webp', price:450000, old:null, rating:4.7, reviews:88, badges:[], pop:12},
+    {id:6, cat:'fiestas', name:'Fiesta Infantil Premium', desc:'Hasta 25 niños · Decoración temática · Torta', img:'assets/ig1.webp', price:890000, old:990000, rating:4.9, reviews:54, badges:['b-lime|TOP'], pop:16},
+    {id:7, cat:'fiestas', name:'Cumpleaños Express', desc:'Hasta 10 niños · Atracciones incluidas', img:'assets/ig13.webp', price:380000, old:null, rating:4.5, reviews:42, badges:[], pop:8},
+    {id:8, cat:'empresas', name:'Paquete Empresarial Integración', desc:'Desde 20 personas · Logística completa', img:'assets/ig6.webp', price:1200000, old:null, rating:5, reviews:31, badges:['b-cyan|B2B'], pop:15, perLabel:'/grupo'},
+    {id:9, cat:'empresas', name:'Fin de Año Corporativo', desc:'Show + cena + atracciones para tu equipo', img:'assets/ig7.webp', price:85000, old:95000, rating:4.8, reviews:19, badges:['b-pink|OFERTA'], pop:11, perLabel:'/persona'},
+    {id:10, cat:'colegios', name:'Salida Pedagógica Básica', desc:'Programa por edades · Guía especializado', img:'assets/ig3.webp', price:18000, old:null, rating:4.8, reviews:67, badges:[], pop:9, perLabel:'/estudiante'},
+    {id:11, cat:'colegios', name:'Vacaciones Recreativas', desc:'1 semana · Actividades diarias · Refrigerio', img:'assets/ig18.webp', price:320000, old:360000, rating:4.7, reviews:58, badges:['b-yellow|NUEVO'], pop:13},
+    {id:12, cat:'bonos', name:'Bono de Regalo $50.000', desc:'Un regalo que vale diversión', img:'assets/bonos.webp', price:50000, old:null, rating:5, reviews:24, badges:[], pop:6},
+    {id:13, cat:'bonos', name:'Bono de Regalo $100.000', desc:'Para dos, o para uno consentido', img:'assets/bonos.webp', price:100000, old:null, rating:5, reviews:38, badges:['b-cyan|POPULAR'], pop:7},
+    {id:14, cat:'bonos', name:'Bono de Regalo $200.000', desc:'Diversión para toda la familia', img:'assets/bonos.webp', price:200000, old:null, rating:5, reviews:22, badges:['b-lime|PREMIUM'], pop:5},
+    {id:15, cat:'combos', name:'Combo Cumpleañero', desc:'El cumpleañero entra gratis · Válido con 3 boletos más', img:'assets/ig16.webp', price:105000, old:140000, rating:4.6, reviews:74, badges:['b-pink|CUMPLEAÑOS'], pop:17},
+    {id:16, cat:'boletos', name:'Pasaporte Nocturno', desc:'Ingreso después de las 5pm · Shows en vivo', img:'assets/ig9.webp', price:25000, old:null, rating:4.4, reviews:51, badges:['b-yellow|NUEVO'], pop:4},
+  ];
+
+  // ===== STATE =====
+  let cart = [];
+  let currentCat = 'all';
+  let currentSort = 'pop';
+  let currentQuery = '';
+
+  // ===== RENDER =====
+  const grid = document.getElementById('grid');
+  const format = (n) => '$' + n.toLocaleString('es-CO');
+
+  function applyFilter(){
+    let list = PRODUCTS.filter(p=>{
+      const catOk = currentCat==='all' || p.cat===currentCat;
+      const qOk = !currentQuery || (p.name+' '+p.desc).toLowerCase().includes(currentQuery.toLowerCase());
+      return catOk && qOk;
+    });
+    if(currentSort==='low') list.sort((a,b)=>a.price-b.price);
+    else if(currentSort==='high') list.sort((a,b)=>b.price-a.price);
+    else if(currentSort==='disc') list.sort((a,b)=>((b.old?(b.old-b.price)/b.old:0) - (a.old?(a.old-a.price)/a.old:0)));
+    else list.sort((a,b)=>b.pop-a.pop);
+    render(list);
+    document.getElementById('resultsCount').textContent = list.length+' '+(list.length===1?'producto':'productos');
+    document.getElementById('cAll').textContent = PRODUCTS.length;
+  }
+
+  function render(list){
+    renderRails(list);
+    grid.innerHTML = list.map(p=>{
+      const disc = p.old ? Math.round(100 - (p.price/p.old)*100) : 0;
+      const badgesHtml = p.badges.map(b=>{
+        const [cls,txt]=b.split('|');
+        return `<span class="badge ${cls}">${txt}</span>`;
+      }).join('');
+      const stars = Array.from({length:5},(_,i)=>`<i class="${i<Math.round(p.rating)?'fas':'far'} fa-star"></i>`).join('');
+      return `
+      <div class="product">
+        <div class="thumb">
+          <div class="badges">${badgesHtml}${disc?`<span class="badge b-pink">-${disc}%</span>`:''}</div>
+          <button class="heart" onclick="this.classList.toggle('on');event.stopPropagation()"><i class="far fa-heart"></i></button>
+          <img src="${p.img}" alt="${p.name}"/>
+        </div>
+        <div class="body">
+          <span class="cat">${catLabel(p.cat)}</span>
+          <h3>${p.name}</h3>
+          <p class="desc">${p.desc}</p>
+          <div class="rating">${stars} <span>${p.rating} · ${p.reviews} reseñas</span></div>
+          <div class="price-row">
+            ${p.old?`<span class="old">${format(p.old)}</span>`:''}
+            <span class="now">${format(p.price)}<span class="per">${p.perLabel||''}</span></span>
+            ${disc?`<span class="disc">-${disc}%</span>`:''}
+          </div>
+          <button class="add" onclick="addToCart(${p.id})"><i class="fas fa-cart-plus"></i> Agregar al carrito</button>
+        </div>
+      </div>`;
+    }).join('');
+  }
+  function catLabel(c){return {boletos:'Boletos',combos:'Combos',fiestas:'Fiestas',empresas:'Empresas',colegios:'Colegios',bonos:'Bonos de regalo'}[c]||c}
+
+  function renderRails(list){
+    const rails = document.getElementById('rails');
+    // If category is filtered, show a single rail with the list; otherwise group by cat
+    let groups;
+    if(currentCat==='all'){
+      const order=['boletos','combos','fiestas','bonos','empresas','colegios'];
+      groups = order.map(c=>({cat:c, items:list.filter(p=>p.cat===c)})).filter(g=>g.items.length);
+    }else{
+      groups=[{cat:currentCat, items:list}];
+    }
+    rails.innerHTML = groups.map(g=>`
+      <div class="rail">
+        <div class="rail-head">
+          <h3>${railTitle(g.cat)}</h3>
+          <a href="#" onclick="selectCat('${g.cat}');return false">Ver todo →</a>
+        </div>
+        <div class="rail-track">
+          ${g.items.slice(0,10).map(p=>{
+            const disc = p.old ? Math.round(100 - (p.price/p.old)*100) : 0;
+            const topBadge = p.badges[0] ? (()=>{const [cls,txt]=p.badges[0].split('|');return `<span class="badge ${cls}">${txt}</span>`})() : (disc?`<span class="badge b-pink">-${disc}%</span>`:'');
+            return `
+            <div class="rail-card">
+              <div class="thumb">${topBadge}<img src="${p.img}" alt="${p.name}"/></div>
+              <div class="body">
+                <h4>${p.name}</h4>
+                <div class="pr">
+                  ${p.old?`<span class="old">${format(p.old)}</span>`:''}
+                  <span class="now">${format(p.price)}</span>
+                </div>
+                <button class="add" onclick="addToCart(${p.id},this)"><i class="fas fa-plus"></i> Agregar</button>
+              </div>
+            </div>`;
+          }).join('')}
+        </div>
+      </div>`).join('');
+  }
+  function railTitle(c){return {boletos:'🎟️ Boletos',combos:'🎁 Combos',fiestas:'🎂 Fiestas',empresas:'💼 Empresas',colegios:'🎓 Colegios',bonos:'💝 Bonos de regalo'}[c]||c}
+  function selectCat(c){
+    const btn=document.querySelector(`[data-cat="${c}"]`);
+    if(btn)btn.click();
+    window.scrollTo({top:0,behavior:'smooth'});
+  }
+
+  // ===== FILTER UI =====
+  document.querySelectorAll('#chips .chip').forEach(ch=>{
+    ch.addEventListener('click',()=>{
+      document.querySelectorAll('#chips .chip').forEach(c=>c.classList.remove('active'));
+      ch.classList.add('active');
+      currentCat = ch.dataset.cat;
+      document.getElementById('shopTitle').textContent = currentCat==='all'?'Todos los productos':catLabel(currentCat);
+      applyFilter();
+    });
+  });
+  document.getElementById('sort').addEventListener('change',e=>{currentSort=e.target.value;applyFilter()});
+  document.getElementById('q').addEventListener('input',e=>{currentQuery=e.target.value;applyFilter()});
+
+  // ===== CART =====
+  function addToCart(id,btn){
+    const p = PRODUCTS.find(x=>x.id===id);
+    if(!p) return;
+    const found = cart.find(c=>c.id===id);
+    if(found) found.qty++;
+    else cart.push({...p,qty:1});
+    updateCartUI();
+    showPop();
+    if(btn){
+      btn.classList.add('added');
+      const orig=btn.innerHTML;
+      btn.innerHTML='<i class="fas fa-check"></i> Agregado';
+      setTimeout(()=>{btn.classList.remove('added');btn.innerHTML=orig},1200);
+    }
+  }
+  function changeQty(id,delta){
+    const it = cart.find(c=>c.id===id);
+    if(!it) return;
+    it.qty += delta;
+    if(it.qty<=0) cart = cart.filter(c=>c.id!==id);
+    updateCartUI();
+  }
+  function removeItem(id){cart=cart.filter(c=>c.id!==id);updateCartUI()}
+
+  function updateCartUI(){
+    const count = cart.reduce((s,c)=>s+c.qty,0);
+    const subtotal = cart.reduce((s,c)=>s+c.price*c.qty,0);
+    const hasCombo = cart.some(c=>c.cat==='combos');
+    const discount = hasCombo ? Math.round(subtotal*0.2) : 0;
+    document.getElementById('cartCount').textContent = count;
+    document.getElementById('subtotal').textContent = format(subtotal);
+    document.getElementById('discount').textContent = '–'+format(discount);
+    document.getElementById('total').textContent = format(subtotal-discount);
+    // Bottom cart (mobile)
+    document.getElementById('bcQty').textContent = count;
+    document.getElementById('bcAmt').textContent = format(subtotal-discount);
+    document.getElementById('bottomCart').classList.toggle('show', count>0);
+
+    const body = document.getElementById('cartBody');
+    if(cart.length===0){
+      body.innerHTML = `<div class="cart-empty">
+        <div class="ic"><i class="fas fa-cart-shopping"></i></div>
+        <h4>Tu carrito está vacío</h4>
+        <p>Agrega productos y empieza la aventura.</p>
+      </div>`;
+      document.getElementById('cartFoot').style.display='none';
+    }else{
+      body.innerHTML = cart.map(c=>`
+        <div class="ci">
+          <div class="thumb"><img src="${c.img}" alt=""/></div>
+          <div class="ci-info">
+            <h4>${c.name}</h4>
+            <div class="p">${catLabel(c.cat)}</div>
+            <div class="price">${format(c.price)}${c.perLabel||''}</div>
+            <div class="qty">
+              <button onclick="changeQty(${c.id},-1)">−</button>
+              <span>${c.qty}</span>
+              <button onclick="changeQty(${c.id},1)">+</button>
+            </div>
+          </div>
+          <button class="ci-del" onclick="removeItem(${c.id})" aria-label="Eliminar"><i class="fas fa-trash"></i></button>
+        </div>`).join('');
+      document.getElementById('cartFoot').style.display='block';
+    }
+  }
+
+  const drawer = document.getElementById('cartDrawer');
+  const overlay = document.getElementById('cartOverlay');
+  const openC = ()=>{drawer.classList.add('open');overlay.classList.add('open')};
+  const closeC = ()=>{drawer.classList.remove('open');overlay.classList.remove('open')};
+  document.getElementById('openCart').addEventListener('click',openC);
+  document.getElementById('closeCart').addEventListener('click',closeC);
+  document.getElementById('bottomCart').addEventListener('click',openC);
+  overlay.addEventListener('click',closeC);
+
+  // ===== POP =====
+  const pop = document.getElementById('pop');
+  let popTimer;
+  function showPop(){
+    pop.classList.add('show');
+    clearTimeout(popTimer);
+    popTimer=setTimeout(()=>pop.classList.remove('show'),1600);
+  }
+
+  // Init
+  applyFilter();
+  updateCartUI();
+</script>
+</body>
+</html>
